@@ -1,0 +1,2049 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEOSCIENCE Level 1 — Module 1 Exam | KET-PET Style</title>
+<script src="https://unpkg.com/docx@8.5.0/build/index.umd.js"></script>
+<script>
+// Fallback: if unpkg fails, try jsdelivr
+if (!window.docx) {
+  document.write('<script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js"><\/script>');
+}
+</script>
+<style>
+/* ============================================================
+   CAMBRIDGE-STYLE CLEAN ACADEMIC EXAM UI
+   Times New Roman · White · Navy · Burgundy · Thin Rules
+   ============================================================ */
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --navy:   #1a3a5c;
+  --navy-2: #2a4d75;
+  --burg:   #7b1d2c;
+  --burg-2: #9a2a3c;
+  --gold:   #b08d3c;
+  --ink:    #1a1a1a;
+  --ink-2:  #444;
+  --muted:  #777;
+  --rule:   #d8d2c4;
+  --paper:  #fdfcf8;
+  --card:   #ffffff;
+  --tint:   #f5f1e8;
+  --green:  #1f7a3a;
+  --red:    #b0301f;
+  --amber:  #b5651d;
+}
+
+html, body {
+  font-family: "Times New Roman", "Tinos", Georgia, serif;
+  color: var(--ink);
+  background: var(--paper);
+  line-height: 1.5;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+}
+
+body { min-height: 100vh; padding-bottom: 80px; }
+
+/* ---------- HEADER ---------- */
+header.exam-header {
+  background: var(--navy);
+  color: #fff;
+  padding: 14px 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 4px solid var(--burg);
+  position: sticky; top: 0; z-index: 100;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+.exam-header .title-block { display: flex; flex-direction: column; }
+.exam-header .exam-title {
+  font-size: 20px; font-weight: bold; letter-spacing: 0.5px;
+  font-family: "Times New Roman", serif;
+}
+.exam-header .exam-sub {
+  font-size: 12px; color: #d8d2c4; font-style: italic; margin-top: 2px;
+}
+.exam-header .right { display: flex; align-items: center; gap: 16px; }
+
+/* Timer */
+.timer-box {
+  background: #fff; color: var(--navy);
+  border: 2px solid var(--gold);
+  border-radius: 4px;
+  padding: 6px 14px;
+  font-family: "Courier New", monospace;
+  font-size: 22px; font-weight: bold;
+  letter-spacing: 2px;
+  min-width: 130px; text-align: center;
+}
+.timer-box.warn { border-color: var(--amber); color: var(--amber); }
+.timer-box.danger { border-color: var(--red); color: var(--red); animation: pulse 1s infinite; }
+@keyframes pulse {
+  0%, 100% { background: #fff; }
+  50% { background: #ffe8e4; }
+}
+.timer-label { font-size: 10px; font-style: italic; color: #d8d2c4; margin-top: 2px; text-align: center; }
+
+/* ---------- START SCREEN ---------- */
+.start-screen {
+  max-width: 880px; margin: 60px auto;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  padding: 50px 60px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+}
+.start-screen h1 {
+  font-size: 32px; color: var(--navy);
+  border-bottom: 2px solid var(--burg);
+  padding-bottom: 12px; margin-bottom: 8px;
+}
+.start-screen .subtitle {
+  font-size: 15px; color: var(--burg); font-style: italic;
+  margin-bottom: 28px;
+}
+.start-screen h2 { font-size: 18px; color: var(--navy); margin: 24px 0 10px; }
+.start-screen p, .start-screen li { font-size: 15px; color: var(--ink-2); margin-bottom: 8px; }
+.start-screen ul { margin-left: 24px; }
+.start-screen .meta-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 12px 24px;
+  margin: 16px 0; padding: 16px; background: var(--tint);
+  border-left: 3px solid var(--navy);
+}
+.start-screen .meta-grid div { font-size: 14px; }
+.start-screen .meta-grid b { color: var(--navy); }
+
+.input-row { margin: 18px 0; }
+.input-row label {
+  display: block; font-size: 14px; color: var(--navy);
+  font-weight: bold; margin-bottom: 6px;
+}
+.input-row input {
+  width: 100%; padding: 10px 12px;
+  font-family: "Times New Roman", serif; font-size: 16px;
+  border: 1px solid var(--navy-2); border-radius: 2px;
+  background: #fff;
+}
+.input-row input:focus { outline: 2px solid var(--gold); }
+
+.btn-start {
+  background: var(--burg); color: #fff;
+  border: none; padding: 14px 36px;
+  font-family: "Times New Roman", serif; font-size: 18px;
+  font-weight: bold; letter-spacing: 1px;
+  cursor: pointer; margin-top: 16px;
+  border-radius: 2px;
+  transition: background 0.2s;
+}
+.btn-start:hover { background: var(--burg-2); }
+.btn-start:disabled { background: #aaa; cursor: not-allowed; }
+
+/* ---------- EXAM BODY ---------- */
+.exam-body { display: none; max-width: 980px; margin: 0 auto; padding: 24px 20px; }
+
+/* Section banner */
+.section-banner {
+  background: var(--navy); color: #fff;
+  padding: 16px 24px; margin: 32px 0 20px;
+  border-left: 8px solid var(--burg);
+  display: flex; justify-content: space-between; align-items: center;
+}
+.section-banner .part-num {
+  font-size: 12px; color: var(--gold); letter-spacing: 2px;
+  text-transform: uppercase; margin-bottom: 4px;
+}
+.section-banner .part-title { font-size: 22px; font-weight: bold; }
+.section-banner .part-meta {
+  font-size: 12px; color: #d8d2c4; font-style: italic; margin-top: 4px;
+}
+.section-banner .right-info {
+  text-align: right; font-size: 12px; color: #d8d2c4;
+}
+.section-banner .right-info b { color: var(--gold); font-size: 16px; display: block; }
+
+/* Question card */
+.question-card {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-left: 4px solid var(--navy);
+  padding: 18px 22px;
+  margin-bottom: 16px;
+  border-radius: 2px;
+  transition: border-color 0.2s;
+}
+.question-card.correct { border-left-color: var(--green); background: #f0fbf3; }
+.question-card.incorrect { border-left-color: var(--red); background: #fdeaeb; }
+.question-card.unanswered { border-left-color: var(--amber); }
+
+.q-head {
+  display: flex; justify-content: space-between; align-items: flex-start;
+  margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px dashed var(--rule);
+}
+.q-num {
+  font-size: 17px; font-weight: bold; color: var(--burg);
+  margin-right: 10px;
+}
+.q-stem {
+  flex: 1; font-size: 16px; color: var(--ink); line-height: 1.55;
+}
+.q-badges { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+.badge {
+  font-size: 9px; padding: 2px 6px; border-radius: 2px;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-weight: bold; letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+.badge.k { background: #e6eef7; color: var(--navy); border: 1px solid var(--navy); }
+.badge.s { background: #fde9e7; color: var(--burg); border: 1px solid var(--burg); }
+.badge.a { background: #fff4d6; color: var(--gold); border: 1px solid var(--gold); }
+.badge.bloom { background: #f0e6d6; color: #6b4a1f; border: 1px solid #6b4a1f; }
+.badge.5e   { background: #e6f0e8; color: var(--green); border: 1px solid var(--green); }
+.badge.c21  { background: #ede6f0; color: #5a2d6e; border: 1px solid #5a2d6e; }
+
+/* Visual blocks */
+.visual {
+  background: var(--tint); border: 1px solid var(--rule);
+  padding: 14px; margin: 12px 0; border-radius: 2px;
+  text-align: center;
+}
+.visual .caption {
+  font-size: 11px; color: var(--muted); font-style: italic;
+  margin-top: 6px;
+}
+.visual svg { max-width: 100%; height: auto; }
+
+/* Data tables */
+.data-table {
+  width: 100%; border-collapse: collapse;
+  margin: 12px 0; font-size: 14px;
+  background: #fff;
+}
+.data-table caption {
+  font-size: 12px; color: var(--muted); font-style: italic;
+  margin-bottom: 6px; text-align: left;
+}
+.data-table th {
+  background: var(--navy); color: #fff;
+  padding: 8px 10px; text-align: left;
+  font-family: "Helvetica Neue", Arial, sans-serif; font-size: 12px;
+  font-weight: bold; letter-spacing: 0.5px; text-transform: uppercase;
+}
+.data-table td {
+  padding: 7px 10px; border-bottom: 1px solid var(--rule);
+  font-size: 14px;
+}
+.data-table tr:nth-child(even) td { background: #faf8f2; }
+.data-table .highlight { background: #fde9e7 !important; font-weight: bold; color: var(--burg); }
+.data-table .ok { background: #e6f0e8 !important; font-weight: bold; color: var(--green); }
+
+/* Options */
+.options { list-style: none; margin-top: 10px; }
+.options li {
+  padding: 10px 14px; margin: 6px 0;
+  border: 1px solid var(--rule); border-radius: 2px;
+  background: #fff; cursor: pointer;
+  transition: all 0.15s;
+  display: flex; align-items: center; gap: 10px;
+}
+.options li:hover { background: var(--tint); border-color: var(--navy-2); }
+.options li.selected { background: #e6eef7; border-color: var(--navy); }
+.options li.selected-correct { background: #e6f6ec; border-color: var(--green); }
+.options li.selected-incorrect { background: #fdeaeb; border-color: var(--red); }
+.options li.reveal-correct { background: #e6f6ec; border-color: var(--green); }
+.options li.reveal-incorrect { background: #fdeaeb; border-color: var(--red); }
+
+.option-letter {
+  display: inline-block;
+  width: 26px; height: 26px;
+  border-radius: 50%; background: var(--navy); color: #fff;
+  text-align: center; line-height: 26px;
+  font-weight: bold; font-family: "Helvetica Neue", Arial, sans-serif;
+  font-size: 13px; flex-shrink: 0;
+}
+.options li.selected .option-letter { background: var(--burg); }
+.options li.selected-correct .option-letter,
+.options li.reveal-correct .option-letter { background: var(--green); }
+.options li.selected-incorrect .option-letter,
+.options li.reveal-incorrect .option-letter { background: var(--red); }
+.option-text { flex: 1; }
+.option-mark { font-size: 18px; font-weight: bold; }
+
+/* Feedback after grading */
+.feedback {
+  margin-top: 10px; padding: 10px 12px;
+  border-left: 3px solid var(--navy); background: var(--tint);
+  font-size: 13px; color: var(--ink-2); font-style: italic;
+  display: none;
+}
+.feedback.show { display: block; }
+.feedback.correct { border-left-color: var(--green); }
+.feedback.incorrect { border-left-color: var(--red); }
+
+/* ---------- GLOSSARY ---------- */
+.glossary-toggle {
+  position: fixed; bottom: 20px; right: 20px;
+  background: var(--navy); color: #fff;
+  border: none; padding: 12px 18px;
+  font-family: "Times New Roman", serif; font-size: 14px;
+  cursor: pointer; border-radius: 4px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  z-index: 90;
+}
+.glossary-toggle:hover { background: var(--navy-2); }
+
+.glossary-panel {
+  position: fixed; bottom: 70px; right: 20px;
+  width: 360px; max-height: 60vh; overflow-y: auto;
+  background: #fff; border: 2px solid var(--navy);
+  border-radius: 4px; padding: 16px 18px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+  z-index: 95; display: none;
+}
+.glossary-panel.show { display: block; }
+.glossary-panel h3 {
+  font-size: 15px; color: var(--navy);
+  border-bottom: 1px solid var(--rule); padding-bottom: 6px;
+  margin-bottom: 10px;
+}
+.glossary-panel .term {
+  margin-bottom: 8px; font-size: 13px;
+}
+.glossary-panel .term b { color: var(--burg); }
+.glossary-panel .term .th {
+  display: block; color: var(--green); font-style: italic; font-size: 12px;
+}
+
+/* ---------- SUBMIT BAR ---------- */
+.submit-bar {
+  position: fixed; bottom: 0; left: 0; right: 0;
+  background: var(--navy); color: #fff;
+  padding: 12px 28px;
+  display: flex; justify-content: space-between; align-items: center;
+  border-top: 3px solid var(--gold);
+  z-index: 80;
+}
+.progress-info { font-size: 13px; color: #d8d2c4; }
+.progress-info b { color: var(--gold); font-size: 16px; }
+.btn-submit {
+  background: var(--burg); color: #fff;
+  border: none; padding: 10px 28px;
+  font-family: "Times New Roman", serif; font-size: 16px;
+  font-weight: bold; letter-spacing: 1px;
+  cursor: pointer; border-radius: 2px;
+}
+.btn-submit:hover { background: var(--burg-2); }
+
+/* ---------- RESULTS MODAL ---------- */
+.results-modal {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.7);
+  display: none; align-items: center; justify-content: center;
+  z-index: 200; padding: 20px;
+}
+.results-modal.show { display: flex; }
+.results-box {
+  background: #fff; max-width: 760px; width: 100%;
+  max-height: 90vh; overflow-y: auto;
+  padding: 32px 40px; border-top: 6px solid var(--burg);
+}
+.results-box h2 {
+  font-size: 26px; color: var(--navy);
+  border-bottom: 2px solid var(--rule); padding-bottom: 10px;
+  margin-bottom: 16px;
+}
+.score-display {
+  text-align: center; margin: 24px 0;
+  padding: 24px; background: var(--tint);
+  border: 1px solid var(--rule);
+}
+.score-display .score-num {
+  font-size: 56px; color: var(--burg); font-weight: bold;
+  font-family: "Times New Roman", serif;
+}
+.score-display .score-denom { font-size: 20px; color: var(--ink-2); }
+.score-display .score-pct {
+  font-size: 18px; color: var(--navy); margin-top: 4px;
+}
+.score-display .verdict {
+  font-size: 14px; color: var(--muted); font-style: italic; margin-top: 8px;
+}
+.section-results { margin: 18px 0; }
+.section-results h3 {
+  font-size: 16px; color: var(--navy);
+  border-bottom: 1px solid var(--rule); padding-bottom: 4px;
+  margin-bottom: 8px;
+}
+.section-results table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.section-results th, .section-results td {
+  padding: 6px 10px; border: 1px solid var(--rule); text-align: center;
+}
+.section-results th { background: var(--navy); color: #fff; }
+.section-results td:first-child { text-align: left; }
+.results-actions { margin-top: 24px; text-align: center; }
+.btn-download {
+  background: var(--green); color: #fff;
+  border: none; padding: 12px 28px;
+  font-family: "Times New Roman", serif; font-size: 16px;
+  font-weight: bold; cursor: pointer; border-radius: 2px;
+  margin: 0 6px;
+}
+.btn-download:hover { background: #155c2c; }
+.btn-retry {
+  background: #fff; color: var(--navy);
+  border: 2px solid var(--navy); padding: 10px 24px;
+  font-family: "Times New Roman", serif; font-size: 15px;
+  cursor: pointer; border-radius: 2px;
+  margin: 0 6px;
+}
+.btn-retry:hover { background: var(--tint); }
+
+/* Print */
+@media print {
+  header.exam-header, .submit-bar, .glossary-toggle, .glossary-panel, .results-modal { display: none !important; }
+  .exam-body { display: block !important; }
+  .question-card { break-inside: avoid; }
+}
+
+/* Mobile */
+@media (max-width: 720px) {
+  .start-screen { padding: 24px 18px; margin: 20px auto; }
+  .start-screen h1 { font-size: 22px; }
+  .exam-body { padding: 14px 8px; }
+  .section-banner { flex-direction: column; align-items: flex-start; }
+  .section-banner .right-info { text-align: left; margin-top: 6px; }
+  .q-head { flex-direction: column; }
+  .glossary-panel { width: calc(100vw - 24px); right: 12px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ====================== HEADER ====================== -->
+<header class="exam-header">
+  <div class="title-block">
+    <div class="exam-title">NEOSCIENCE Level 1 — Module 1: Measuring &amp; Conducting Science</div>
+    <div class="exam-sub">Cambridge KET-PET Style Examination · Grade 7 Thai-English Bilingual Programme</div>
+  </div>
+  <div class="right">
+    <div>
+      <div class="timer-box" id="timer">40:00</div>
+      <div class="timer-label">Time Remaining</div>
+    </div>
+  </div>
+</header>
+
+<!-- ====================== START SCREEN ====================== -->
+<section class="start-screen" id="startScreen">
+  <h1>Module 1 Examination</h1>
+  <div class="subtitle">Lessons 4–8 · 45 Multiple-Choice Questions · 40 Minutes</div>
+
+  <div class="meta-grid">
+    <div><b>Subject:</b> Science (Bilingual)</div>
+    <div><b>Grade Level:</b> 7 (M.1)</div>
+    <div><b>Format:</b> Cambridge KET-PET (5 Parts)</div>
+    <div><b>Total Questions:</b> 45 MCQs</div>
+    <div><b>Duration:</b> 40 minutes</div>
+    <div><b>Total Marks:</b> 45 (1 mark each)</div>
+    <div><b>Frameworks:</b> K-S-A · Bloom's · 5E + PBL · 21st-Century Skills</div>
+    <div><b>Passing Score:</b> 60% (27/45)</div>
+  </div>
+
+  <h2>Examination Instructions</h2>
+  <ul>
+    <li>This paper contains <b>5 Parts</b>. Each Part has <b>9 questions</b>.</li>
+    <li>Part 1: Matching (Lesson 4 — SI Units) · Part 2: Picture MCQ (Lesson 5 — Precision &amp; Accuracy) · Part 3: Sentence Completion (Lesson 6 — Tools) · Part 4: Data Interpretation (Lesson 7 — Experiments) · Part 5: Case Study (Lesson 8 — Data &amp; Bridge).</li>
+    <li>Click the circle next to your chosen answer. You may change your answer before submitting.</li>
+    <li>The <b>40-minute timer</b> starts when you click <b>Begin Examination</b>. The exam will auto-submit at 00:00.</li>
+    <li>Use the <b>Thai Glossary</b> button (bottom-right) any time for term translations.</li>
+    <li>After submitting, you will see your score, per-section breakdown, and a button to download a <b>Word Grading Report</b>.</li>
+  </ul>
+
+  <div class="input-row">
+    <label for="studentName">Student Name (ชื่อ-นามสกุล):</label>
+    <input type="text" id="studentName" placeholder="e.g., Somchai Jaidee" autocomplete="off">
+  </div>
+  <div class="input-row">
+    <label for="studentClass">Class / Section (ห้อง):</label>
+    <input type="text" id="studentClass" placeholder="e.g., M.1/2" autocomplete="off">
+  </div>
+
+  <button class="btn-start" id="startBtn" onclick="startExam()">Begin Examination ▸</button>
+</section>
+
+<!-- ====================== EXAM BODY ====================== -->
+<main class="exam-body" id="examBody">
+
+  <!-- ===== Exam intro ===== -->
+  <div style="background:#fff; border:1px solid var(--rule); padding:18px 22px; margin-bottom:20px;">
+    <div style="font-size:13px; color:var(--muted); font-style:italic; text-align:right;">
+      Candidate: <b id="candName" style="color:var(--navy);">—</b> &nbsp;|&nbsp;
+      Class: <b id="candClass" style="color:var(--navy);">—</b> &nbsp;|&nbsp;
+      Date: <b id="candDate" style="color:var(--navy);">—</b>
+    </div>
+  </div>
+
+  <!-- Sections will be rendered here by JS -->
+  <div id="sectionsContainer"></div>
+
+</main>
+
+<!-- ====================== GLOSSARY ====================== -->
+<button class="glossary-toggle" id="glossToggle" onclick="toggleGlossary()" style="display:none;">📖 Thai Glossary</button>
+<div class="glossary-panel" id="glossPanel">
+  <h3>Thai Glossary — คำศัพท์วิทยาศาสตร์</h3>
+  <div id="glossContent"></div>
+</div>
+
+<!-- ====================== SUBMIT BAR ====================== -->
+<div class="submit-bar" id="submitBar" style="display:none;">
+  <div class="progress-info">
+    Answered: <b id="answeredCount">0</b> / 45 &nbsp;·&nbsp;
+    Remaining: <b id="remainingCount">45</b>
+  </div>
+  <button class="btn-submit" onclick="submitExam()">Submit Examination ▸</button>
+</div>
+
+<!-- ====================== RESULTS MODAL ====================== -->
+<div class="results-modal" id="resultsModal">
+  <div class="results-box">
+    <h2>Examination Results</h2>
+    <div style="font-size:13px; color:var(--muted); margin-bottom:10px;" id="resultMeta"></div>
+    <div class="score-display">
+      <div><span class="score-num" id="scoreNum">0</span><span class="score-denom"> / 45</span></div>
+      <div class="score-pct" id="scorePct">0%</div>
+      <div class="verdict" id="scoreVerdict"></div>
+    </div>
+    <div id="sectionResultsContainer"></div>
+    <div class="results-actions">
+      <button class="btn-download" onclick="downloadReport()">⬇ Download Grading Report (.docx)</button>
+      <button class="btn-retry" onclick="location.reload()">↻ Retake Exam</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   QUESTION BANK — 45 MCQs
+   5 KET-PET Parts × 9 Questions, mapped to Lessons 4-8
+   Each tagged with K-S-A, Bloom's, 5E, 21st-Century Skill
+   ============================================================ */
+
+const QUESTIONS = [
+  /* ============ PART 1 — MATCHING (Lesson 4: SI Units & Prefixes) ============ */
+  {
+    id: 1, part: 1, lesson: 4,
+    ksa: "K", bloom: "Remember", fiveE: "Engage", skill21: "Communication",
+    stem: "What is the SI base unit for length?",
+    options: ["meter (m)", "kilogram (kg)", "second (s)", "ampere (A)"],
+    correct: 0,
+    explanation: "The meter (m) is the SI base unit for length. It is the first of the seven SI base units."
+  },
+  {
+    id: 2, part: 1, lesson: 4,
+    ksa: "K", bloom: "Remember", fiveE: "Engage", skill21: "Communication",
+    stem: "Which SI base unit is used to measure the amount of substance?",
+    options: ["mole (mol)", "candela (cd)", "kelvin (K)", "ampere (A)"],
+    correct: 0,
+    explanation: "The mole (mol) measures the amount of substance — one of the seven SI base units."
+  },
+  {
+    id: 3, part: 1, lesson: 4,
+    ksa: "K", bloom: "Remember", fiveE: "Engage", skill21: "Critical Thinking",
+    stem: "What is the SI base unit for temperature?",
+    options: ["degree Celsius (°C)", "kelvin (K)", "Fahrenheit (°F)", "joule (J)"],
+    correct: 1,
+    explanation: "The SI base unit for temperature is the kelvin (K), not Celsius. Celsius is a derived unit (1 °C change = 1 K change)."
+  },
+  {
+    id: 4, part: 1, lesson: 4,
+    ksa: "K", bloom: "Understand", fiveE: "Explain", skill21: "Critical Thinking",
+    stem: "Which is the ONLY SI base unit whose name already contains a prefix?",
+    options: ["second (s)", "kilogram (kg)", "meter (m)", "kelvin (K)"],
+    correct: 1,
+    explanation: "The kilogram (kg) is the only base unit whose name contains a prefix (kilo-). This is a historical exception."
+  },
+  {
+    id: 5, part: 1, lesson: 4,
+    ksa: "K", bloom: "Understand", fiveE: "Engage", skill21: "Communication",
+    stem: "Why did scientists create the International System of Units (SI)?",
+    options: [
+      "To make measurements more expensive",
+      "To improve communication among scientists worldwide",
+      "To replace all money in the world",
+      "To make tools harder to use"
+    ],
+    correct: 1,
+    explanation: "Scientists created the SI system so that measurements could be communicated clearly and consistently around the world."
+  },
+  {
+    id: 6, part: 1, lesson: 4,
+    ksa: "S", bloom: "Apply", fiveE: "Explore", skill21: "Critical Thinking",
+    stem: "Convert: 1 kilometer (km) = ___ meters (m).",
+    options: ["10 m", "100 m", "1,000 m", "10,000 m"],
+    correct: 2,
+    explanation: "The prefix 'kilo' means 1,000 (10³). So 1 km = 1,000 m."
+  },
+  {
+    id: 7, part: 1, lesson: 4,
+    ksa: "S", bloom: "Apply", fiveE: "Explore", skill21: "Critical Thinking",
+    stem: "Convert: 1 centimeter (cm) = ___ meters (m).",
+    options: ["0.001 m", "0.01 m", "0.1 m", "1 m"],
+    correct: 1,
+    explanation: "The prefix 'centi' means 0.01 (10⁻²). So 1 cm = 0.01 m."
+  },
+  {
+    id: 8, part: 1, lesson: 4,
+    ksa: "K", bloom: "Remember", fiveE: "Explain", skill21: "Communication",
+    stem: "What does the SI prefix 'milli' (m) mean?",
+    options: ["0.1 (10⁻¹)", "0.01 (10⁻²)", "0.001 (10⁻³)", "0.000001 (10⁻⁶)"],
+    correct: 2,
+    explanation: "The prefix 'milli' means 0.001, or 10⁻³. For example, 1 ms = 0.001 s."
+  },
+  {
+    id: 9, part: 1, lesson: 4,
+    ksa: "K", bloom: "Understand", fiveE: "Explain", skill21: "Critical Thinking",
+    stem: "Which of the following is a DERIVED unit (not a base unit)?",
+    options: ["meter (m)", "kilogram (kg)", "second (s)", "newton (N)"],
+    correct: 3,
+    explanation: "The newton (N) is a derived unit (N = m·kg·s⁻²). The other three are SI base units."
+  },
+
+  /* ============ PART 2 — PICTURE MCQ (Lesson 5: Precision, Accuracy, Sig Digits) ============ */
+  {
+    id: 10, part: 2, lesson: 5,
+    ksa: "S", bloom: "Analyze", fiveE: "Explore", skill21: "Critical Thinking",
+    stem: "Three students measured the density of sodium chloride (accepted value = 21.7 g/cm³). The results are shown below. Which student is MOST PRECISE?",
+    options: ["Student A (23.4, 23.5, 23.4)", "Student B (18.9, 27.2, 29.1)", "Student C (21.9, 21.4, 21.3)", "All three are equally precise"],
+    correct: 0,
+    explanation: "Student A's values (23.4, 23.5, 23.4) are closest to EACH OTHER — that is the definition of precision (repeatability).",
+    visual: "densityTable"
+  },
+  {
+    id: 11, part: 2, lesson: 5,
+    ksa: "S", bloom: "Analyze", fiveE: "Explore", skill21: "Critical Thinking",
+    stem: "Using the same data table, which student is MOST ACCURATE?",
+    options: ["Student A (mean = 23.4)", "Student B (mean = 25.1)", "Student C (mean = 21.5)", "None is accurate"],
+    correct: 2,
+    explanation: "Accuracy = closeness to the accepted (true) value (21.7). Student C's mean (21.5) is closest to 21.7, so C is most accurate.",
+    visual: "densityTable"
+  },
+  {
+    id: 12, part: 2, lesson: 5,
+    ksa: "S", bloom: "Analyze", fiveE: "Explore", skill21: "Critical Thinking",
+    stem: "Looking at Student B's results (18.9, 27.2, 29.1 — accepted 21.7), what is the best verdict?",
+    options: ["Precise only", "Accurate only", "Both precise AND accurate", "Neither precise nor accurate"],
+    correct: 3,
+    explanation: "Student B's values are far apart (not precise) AND far from 21.7 (not accurate) → neither.",
+    visual: "densityTable"
+  },
+  {
+    id: 13, part: 2, lesson: 5,
+    ksa: "S", bloom: "Apply", fiveE: "Elaborate", skill21: "Critical Thinking",
+    stem: "How many significant digits are in the number 0.200?",
+    options: ["1", "2", "3", "6"],
+    correct: 2,
+    explanation: "Leading zero is not significant. The '2' is significant (Rule 1). The two trailing zeros after the decimal ARE significant (Rule 3). Total = 3."
+  },
+  {
+    id: 14, part: 2, lesson: 5,
+    ksa: "S", bloom: "Apply", fiveE: "Elaborate", skill21: "Critical Thinking",
+    stem: "How many significant digits are in the number 1,002?",
+    options: ["1", "2", "3", "4"],
+    correct: 3,
+    explanation: "All four digits are significant: the '1' and '2' (Rule 1) and the two zeros BETWEEN nonzero digits (Rule 2). Total = 4."
+  },
+  {
+    id: 15, part: 2, lesson: 5,
+    ksa: "S", bloom: "Apply", fiveE: "Elaborate", skill21: "Critical Thinking",
+    stem: "How many significant digits are in the number 0.012?",
+    options: ["1", "2", "3", "5"],
+    correct: 1,
+    explanation: "Leading zeros after the decimal are NOT significant (Rule 4). Only the '1' and '2' are significant. Total = 2."
+  },
+  {
+    id: 16, part: 2, lesson: 5,
+    ksa: "K", bloom: "Understand", fiveE: "Explain", skill21: "Communication",
+    stem: "According to the rules of significant digits, leading zeros after the decimal point (like in 0.012) are:",
+    options: ["Always significant", "Significant only if followed by 5", "NOT significant — they only locate the decimal point", "Significant only in odd numbers"],
+    correct: 2,
+    explanation: "Rule 4: Leading zeros after the decimal point are NOT significant. They only show the position of the decimal point."
+  },
+  {
+    id: 17, part: 2, lesson: 5,
+    ksa: "K", bloom: "Understand", fiveE: "Explain", skill21: "Communication",
+    stem: "According to the rules of significant digits, zeros BETWEEN nonzero digits (like in 3.07) are:",
+    options: ["NOT significant", "Always significant", "Significant only if odd", "Significant only after a 5"],
+    correct: 1,
+    explanation: "Rule 2: Zeros between nonzero digits are ALWAYS significant. In 3.07, both digits and the zero are significant → 3 sig digits."
+  },
+  {
+    id: 18, part: 2, lesson: 5,
+    ksa: "A", bloom: "Evaluate", fiveE: "Evaluate", skill21: "Collaboration",
+    stem: "A lab group reports three trials of a 21.7 g/cm³ sample: 21.6, 21.8, and 21.7. What is the best description of their data?",
+    options: ["Precise but not accurate", "Accurate but not precise", "Both precise AND accurate", "Neither precise nor accurate"],
+    correct: 2,
+    explanation: "Values are close together (precise) AND close to 21.7 (accurate) → both. This is the goal of every measurement."
+  },
+
+  /* ============ PART 3 — SENTENCE COMPLETION (Lesson 6: Tools & Mass vs Weight) ============ */
+  {
+    id: 19, part: 3, lesson: 6,
+    ksa: "K", bloom: "Remember", fiveE: "Engage", skill21: "Communication",
+    stem: "A ______ is used to measure the mass of an object.",
+    options: ["microscope", "balance", "stopwatch", "pH paper"],
+    correct: 1,
+    explanation: "A balance (ตาชั่ง) measures mass in grams (g) or kilograms (kg)."
+  },
+  {
+    id: 20, part: 3, lesson: 6,
+    ksa: "K", bloom: "Remember", fiveE: "Engage", skill21: "Communication",
+    stem: "A graduated cylinder is used to measure ______.",
+    options: ["temperature", "liquid volume", "mass", "acidity"],
+    correct: 1,
+    explanation: "A graduated cylinder (กระบอกปริมาตร) measures liquid volume in mL or L."
+  },
+  {
+    id: 21, part: 3, lesson: 6,
+    ksa: "K", bloom: "Remember", fiveE: "Explain", skill21: "Critical Thinking",
+    stem: "The SI unit of weight is the ______.",
+    options: ["kilogram (kg)", "gram (g)", "newton (N)", "meter (m)"],
+    correct: 2,
+    explanation: "Weight is a force, so its SI unit is the newton (N). Mass is measured in kg."
+  },
+  {
+    id: 22, part: 3, lesson: 6,
+    ksa: "K", bloom: "Understand", fiveE: "Explain", skill21: "Critical Thinking",
+    stem: "Unlike weight, the mass of an object ______.",
+    options: ["changes with gravity", "changes with temperature", "does NOT change with location", "is measured in newtons"],
+    correct: 2,
+    explanation: "Mass is the amount of matter — it does not change whether you are on Earth, the Moon, or in space."
+  },
+  {
+    id: 23, part: 3, lesson: 6,
+    ksa: "S", bloom: "Apply", fiveE: "Explore", skill21: "Critical Thinking",
+    stem: "An astronaut weighs 600 N on Earth. If the Moon's gravity is 1/6 of Earth's gravity, what is the astronaut's weight on the Moon?",
+    options: ["600 N", "360 N", "100 N", "60 N"],
+    correct: 2,
+    explanation: "Weight = mass × gravity. Moon gravity = 1/6 × Earth gravity. So weight on Moon = 600 ÷ 6 = 100 N. Mass, however, stays the SAME.",
+    visual: "massWeight"
+  },
+  {
+    id: 24, part: 3, lesson: 6,
+    ksa: "K", bloom: "Remember", fiveE: "Engage", skill21: "Communication",
+    stem: "A thermometer is used to measure ______.",
+    options: ["time", "temperature", "length", "force"],
+    correct: 1,
+    explanation: "A thermometer (เทอร์มอมิเตอร์) measures temperature, usually in °C."
+  },
+  {
+    id: 25, part: 3, lesson: 6,
+    ksa: "K", bloom: "Understand", fiveE: "Explore", skill21: "Critical Thinking",
+    stem: "pH paper is used in science to test ______.",
+    options: ["the length of an object", "whether a substance is an acid or a base", "the mass of a liquid", "the temperature of a solid"],
+    correct: 1,
+    explanation: "pH paper (กระดาษวัด pH) tests acidity on a scale of 0–14 (acid < 7, base > 7, neutral = 7)."
+  },
+  {
+    id: 26, part: 3, lesson: 6,
+    ksa: "K", bloom: "Remember", fiveE: "Engage", skill21: "Communication",
+    stem: "Which tool is used to magnify tiny objects that cannot be seen by the eye?",
+    options: ["microscope", "balance", "hot plate", "stopwatch"],
+    correct: 0,
+    explanation: "A microscope (กล้องจุลทรรศน์) magnifies tiny objects like cells or microorganisms."
+  },
+  {
+    id: 27, part: 3, lesson: 6,
+    ksa: "A", bloom: "Evaluate", fiveE: "Evaluate", skill21: "Communication",
+    stem: "In science class, a science journal is mainly used to ______.",
+    options: ["draw pictures for fun", "record observations and results honestly", "memorize formulas", "calculate test scores"],
+    correct: 1,
+    explanation: "A science journal (สมุดบันทึกวิทยาศาสตร์) records observations and results. Honest record-keeping is a key scientific attitude."
+  },
+
+  /* ============ PART 4 — DATA INTERPRETATION (Lesson 7: Experimental Design) ============ */
+  {
+    id: 28, part: 4, lesson: 7,
+    ksa: "K", bloom: "Understand", fiveE: "Explain", skill21: "Critical Thinking",
+    stem: "In a controlled experiment, how many variables should you change at a time?",
+    options: ["none", "exactly one", "two", "as many as possible"],
+    correct: 1,
+    explanation: "A controlled experiment changes only ONE variable (the independent variable) at a time, so we know what caused the result."
+  },
+  {
+    id: 29, part: 4, lesson: 7,
+    ksa: "K", bloom: "Understand", fiveE: "Explain", skill21: "Critical Thinking",
+    stem: "The INDEPENDENT variable (IV) is the factor that you ______.",
+    options: ["measure at the end", "keep the same", "change on purpose", "ignore"],
+    correct: 2,
+    explanation: "Memory hook: 'I change' the Independent Variable. It is the one factor the scientist changes."
+  },
+  {
+    id: 30, part: 4, lesson: 7,
+    ksa: "K", bloom: "Understand", fiveE: "Explain", skill21: "Critical Thinking",
+    stem: "The DEPENDENT variable (DV) is the factor that you ______.",
+    options: ["measure (the data you collect)", "change on purpose", "keep the same", "never record"],
+    correct: 0,
+    explanation: "Memory hook: 'Data' — the Dependent Variable is the data you measure. Two D's go together."
+  },
+  {
+    id: 31, part: 4, lesson: 7,
+    ksa: "K", bloom: "Understand", fiveE: "Explain", skill21: "Critical Thinking",
+    stem: "CONTROLLED variables (CV) are the factors that you ______.",
+    options: ["change every trial", "keep the same throughout", "delete from the experiment", "ignore completely"],
+    correct: 1,
+    explanation: "Memory hook: 'Constant' — Controlled Variables are kept the same so they don't affect the result."
+  },
+  {
+    id: 32, part: 4, lesson: 7,
+    ksa: "S", bloom: "Apply", fiveE: "Explore", skill21: "Problem Solving",
+    stem: "A student tests how the TYPE OF LIQUID (water vs. juice) affects plant growth. The type of liquid is the ______.",
+    options: ["independent variable (IV)", "dependent variable (DV)", "controlled variable (CV)", "control group"],
+    correct: 0,
+    explanation: "The student changes the type of liquid on purpose → IV. Plant height (measured) = DV. Sunlight and soil (kept same) = CV.",
+    visual: "plantExp"
+  },
+  {
+    id: 33, part: 4, lesson: 7,
+    ksa: "S", bloom: "Apply", fiveE: "Explore", skill21: "Problem Solving",
+    stem: "In the same plant experiment, the PLANT HEIGHT (measured weekly) is the ______.",
+    options: ["independent variable (IV)", "dependent variable (DV)", "controlled variable (CV)", "hypothesis"],
+    correct: 1,
+    explanation: "Plant height is what the student MEASURES (the data) → DV. The student does not change height directly.",
+    visual: "plantExp"
+  },
+  {
+    id: 34, part: 4, lesson: 7,
+    ksa: "K", bloom: "Understand", fiveE: "Explain", skill21: "Critical Thinking",
+    stem: "In a controlled experiment, the CONTROL GROUP is tested under ______.",
+    options: ["special, experimental conditions", "normal, baseline conditions", "impossible conditions", "random conditions"],
+    correct: 1,
+    explanation: "The control group is tested under NORMAL conditions (baseline) so it can be compared to the experimental group."
+  },
+  {
+    id: 35, part: 4, lesson: 7,
+    ksa: "K", bloom: "Remember", fiveE: "Engage", skill21: "Communication",
+    stem: "The microalgae Euglena is used to produce which renewable fuel through photosynthesis?",
+    options: ["petrol (gasoline)", "biodiesel", "coal", "natural gas"],
+    correct: 1,
+    explanation: "Euglena produces biodiesel through photosynthesis. Inputs: sunlight + CO₂ → outputs: biodiesel, food, oxygen.",
+    visual: "euglenaCycle"
+  },
+  {
+    id: 36, part: 4, lesson: 7,
+    ksa: "S", bloom: "Apply", fiveE: "Elaborate", skill21: "Problem Solving",
+    stem: "In the Euglena biodiesel cycle, the two main INPUTS are sunlight and ______.",
+    options: ["oxygen (O₂)", "plastic", "carbon dioxide (CO₂)", "salt water"],
+    correct: 2,
+    explanation: "Euglena uses photosynthesis: inputs are sunlight + CO₂ → outputs are biodiesel + food + oxygen."
+  },
+
+  /* ============ PART 5 — CASE STUDY (Lesson 8: Data & I-35W Bridge) ============ */
+  {
+    id: 37, part: 5, lesson: 8,
+    ksa: "K", bloom: "Understand", fiveE: "Explain", skill21: "Communication",
+    stem: "A student observes: 'The liquid is blue and smells sweet.' This is an example of ______ data.",
+    options: ["quantitative", "qualitative", "numeric", "derived"],
+    correct: 1,
+    explanation: "Described in WORDS (colors, smells, textures) = qualitative data."
+  },
+  {
+    id: 38, part: 5, lesson: 8,
+    ksa: "K", bloom: "Understand", fiveE: "Explain", skill21: "Communication",
+    stem: "A student records: 'The mass is 250 g and the temperature is 87 °C.' This is an example of ______ data.",
+    options: ["quantitative", "qualitative", "subjective", "imaginary"],
+    correct: 0,
+    explanation: "Described in NUMBERS (counts, measurements) = quantitative data."
+  },
+  {
+    id: 39, part: 5, lesson: 8,
+    ksa: "K", bloom: "Understand", fiveE: "Engage", skill21: "Critical Thinking",
+    stem: "Truss bridges (like the I-35W bridge) use which geometric shape to handle forces?",
+    options: ["squares", "triangles", "circles", "pentagons"],
+    correct: 1,
+    explanation: "Triangles are inherently rigid, making them ideal for truss bridges. They resist deformation under stress.",
+    visual: "trussBridge"
+  },
+  {
+    id: 40, part: 5, lesson: 8,
+    ksa: "K", bloom: "Remember", fiveE: "Explain", skill21: "Communication",
+    stem: "In a truss bridge, the PULLING forces that stretch a member are called ______.",
+    options: ["compression", "tension", "torsion", "shear"],
+    correct: 1,
+    explanation: "Tension = pulling forces (stretching). Compression = pushing forces (squashing). Both act on a truss bridge."
+  },
+  {
+    id: 41, part: 5, lesson: 8,
+    ksa: "K", bloom: "Remember", fiveE: "Explore", skill21: "Critical Thinking",
+    stem: "Investigators found that the I-35W bridge collapse was caused by a thin gusset plate that failed at which node?",
+    options: ["U8", "U9", "U10", "U11"],
+    correct: 2,
+    explanation: "Node U10 failed. Its demand-to-capacity ratio was 1.45 — meaning it was 45% overloaded.",
+    visual: "bridgeTable"
+  },
+  {
+    id: 42, part: 5, lesson: 8,
+    ksa: "S", bloom: "Apply", fiveE: "Elaborate", skill21: "Critical Thinking",
+    stem: "Using the bridge safety data, what was the demand-to-capacity ratio at Node U10?",
+    options: ["0.55", "0.70", "1.00", "1.45"],
+    correct: 3,
+    explanation: "U10's ratio was 1.45. Because 1.45 > 1.0, the node was unsafe — 45% overloaded — leading to collapse.",
+    visual: "bridgeTable"
+  },
+  {
+    id: 43, part: 5, lesson: 8,
+    ksa: "S", bloom: "Analyze", fiveE: "Elaborate", skill21: "Critical Thinking",
+    stem: "According to the demand-to-capacity ratio rule, a structure is UNSAFE when the ratio is:",
+    options: ["less than 1.0", "equal to 1.0", "greater than 1.0", "less than 0.5"],
+    correct: 2,
+    explanation: "Demand ÷ Capacity. Ratio < 1.0 → SAFE. Ratio > 1.0 → UNSAFE (overloaded). U10's 1.45 was clearly unsafe.",
+    visual: "bridgeChart"
+  },
+  {
+    id: 44, part: 5, lesson: 8,
+    ksa: "K", bloom: "Remember", fiveE: "Engage", skill21: "Communication",
+    stem: "In which year did the I-35W bridge collapse?",
+    options: ["1998", "2001", "2007", "2015"],
+    correct: 2,
+    explanation: "The I-35W Mississippi River bridge in Minneapolis collapsed on August 1, 2007, killing 13 people."
+  },
+  {
+    id: 45, part: 5, lesson: 8,
+    ksa: "A", bloom: "Evaluate", fiveE: "Evaluate", skill21: "Critical Thinking",
+    stem: "Why is it important for scientists and engineers to record BOTH qualitative and quantitative data?",
+    options: [
+      "It is not important — only numbers matter",
+      "Qualitative tells WHAT is happening; quantitative tells HOW MUCH. Strong science uses BOTH.",
+      "Only qualitative matters — numbers confuse people",
+      "Engineers never need data, only scientists do"
+    ],
+    correct: 1,
+    explanation: "Qualitative data (words) tells us WHAT is happening. Quantitative data (numbers) tells us HOW MUCH. The I-35W case showed that NUMBERS revealed danger that words alone could not."
+  }
+];
+
+/* ============================================================
+   SECTION METADATA
+   ============================================================ */
+const SECTIONS = [
+  {
+    part: 1, title: "Matching — SI Units & Prefixes", lesson: 4,
+    ksa: "Knowledge (K)", bloom: "Remember / Understand / Apply",
+    fiveE: "Engage / Explore / Explain", skill21: "Communication + Critical Thinking",
+    instruction: "Each question asks you to match a quantity, unit, or definition. Choose the BEST option (A, B, C, or D)."
+  },
+  {
+    part: 2, title: "Picture MCQ — Precision, Accuracy & Significant Digits", lesson: 5,
+    ksa: "Skills (S) + Attitude (A)", bloom: "Apply / Analyze / Evaluate",
+    fiveE: "Explore / Elaborate / Evaluate", skill21: "Critical Thinking + Collaboration",
+    instruction: "Use the data table and diagrams to answer. Count significant digits carefully using the four rules."
+  },
+  {
+    part: 3, title: "Sentence Completion — Science Tools & Mass vs. Weight", lesson: 6,
+    ksa: "Knowledge (K) + Skills (S)", bloom: "Remember / Understand / Apply",
+    fiveE: "Engage / Explain / Explore / Evaluate", skill21: "Communication + Critical Thinking",
+    instruction: "Complete each sentence by choosing the option that best fits the blank."
+  },
+  {
+    part: 4, title: "Data Interpretation — Experimental Design", lesson: 7,
+    ksa: "Knowledge (K) + Skills (S)", bloom: "Understand / Apply / Analyze",
+    fiveE: "Explain / Explore / Elaborate", skill21: "Critical Thinking + Problem Solving",
+    instruction: "Read each experimental scenario carefully. Identify IV, DV, CV, and control groups using the memory hooks."
+  },
+  {
+    part: 5, title: "Case Study — Data Types & the I-35W Bridge Collapse", lesson: 8,
+    ksa: "All (K + S + A)", bloom: "Remember / Understand / Apply / Analyze / Evaluate",
+    fiveE: "Engage / Explain / Explore / Elaborate / Evaluate", skill21: "Critical Thinking + Communication",
+    instruction: "This section uses the real-world I-35W bridge collapse (2007) to test your understanding of data types and engineering safety."
+  }
+];
+
+/* ============================================================
+   THAI GLOSSARY
+   ============================================================ */
+const GLOSSARY = [
+  { en: "Mass", th: "มวล", def: "Amount of matter in an object (g, kg)" },
+  { en: "Weight", th: "น้ำหนัก", def: "Force of gravity on mass (N)" },
+  { en: "Balance", th: "ตาชั่ง", def: "Tool that measures mass" },
+  { en: "Graduated Cylinder", th: "กระบอกปริมาตร", def: "Tool that measures liquid volume" },
+  { en: "Accuracy", th: "ความแม่นยำ", def: "Closeness to the true value" },
+  { en: "Precision", th: "ความเที่ยงตรง", def: "Closeness of measurements to each other" },
+  { en: "Significant Digits", th: "เลขนัยสำคัญ", def: "Digits known with certainty + 1 estimated" },
+  { en: "Independent Variable (IV)", th: "ตัวแปรอิสระ", def: "The factor you change ('I change')" },
+  { en: "Dependent Variable (DV)", th: "ตัวแปรตาม", def: "The factor you measure ('Data')" },
+  { en: "Controlled Variable (CV)", th: "ตัวแปรควบคุม", def: "Factors kept the same ('Constant')" },
+  { en: "Control Group", th: "กลุ่มควบคุม", def: "Baseline group (normal conditions)" },
+  { en: "Experimental Group", th: "กลุ่มทดลอง", def: "Group that receives the IV" },
+  { en: "Qualitative Data", th: "ข้อมูลเชิงคุณภาพ", def: "Described in words" },
+  { en: "Quantitative Data", th: "ข้อมูลเชิงปริมาณ", def: "Described in numbers" },
+  { en: "Tension", th: "แรงดึง", def: "Pulling forces in a truss" },
+  { en: "Compression", th: "แรงอัด", def: "Pushing forces in a truss" },
+  { en: "Demand-to-Capacity Ratio", th: "อัตราส่วนภาระต่อความจุ", def: "Demand ÷ Capacity. >1.0 = unsafe" },
+  { en: "Microscope", th: "กล้องจุลทรรศน์", def: "Magnifies tiny objects" },
+  { en: "pH Paper", th: "กระดาษวัด pH", def: "Tests acidity (0–14)" },
+  { en: "Euglena", th: "ยูกลีนา", def: "Microalgae used to make biodiesel" }
+];
+
+/* ============================================================
+   SVG VISUALS
+   ============================================================ */
+const VISUALS = {
+  densityTable: `
+    <table class="data-table">
+      <caption>Density measurements of sodium chloride (accepted value = 21.7 g/cm³)</caption>
+      <thead><tr><th>Trial</th><th>Student A</th><th>Student B</th><th>Student C</th></tr></thead>
+      <tbody>
+        <tr><td>Trial 1</td><td>23.4</td><td>18.9</td><td>21.9</td></tr>
+        <tr><td>Trial 2</td><td>23.5</td><td>27.2</td><td>21.4</td></tr>
+        <tr><td>Trial 3</td><td>23.4</td><td>29.1</td><td>21.3</td></tr>
+        <tr style="font-weight:bold; background:#faf8f2;"><td>Mean</td><td>23.4</td><td>25.1</td><td>21.5</td></tr>
+      </tbody>
+    </table>`,
+  massWeight: `
+    <svg viewBox="0 0 480 220" width="100%" style="max-width:480px;">
+      <!-- Earth -->
+      <circle cx="100" cy="110" r="70" fill="#3a6ea5" opacity="0.85"/>
+      <text x="100" y="115" text-anchor="middle" fill="#fff" font-family="Times New Roman" font-size="18" font-weight="bold">EARTH</text>
+      <text x="100" y="195" text-anchor="middle" fill="#1a3a5c" font-family="Times New Roman" font-size="14">Weight = 600 N</text>
+      <text x="100" y="212" text-anchor="middle" fill="#444" font-family="Times New Roman" font-size="12" font-style="italic">Mass = 60 kg</text>
+
+      <!-- Arrow -->
+      <line x1="190" y1="110" x2="280" y2="110" stroke="#7b1d2c" stroke-width="2" marker-end="url(#arr)"/>
+      <text x="235" y="100" text-anchor="middle" fill="#7b1d2c" font-family="Times New Roman" font-size="12">gravity ÷6</text>
+
+      <!-- Moon -->
+      <circle cx="370" cy="110" r="45" fill="#c0c0c0" opacity="0.85"/>
+      <text x="370" y="115" text-anchor="middle" fill="#1a3a5c" font-family="Times New Roman" font-size="14" font-weight="bold">MOON</text>
+      <text x="370" y="180" text-anchor="middle" fill="#1a3a5c" font-family="Times New Roman" font-size="14">Weight = 100 N</text>
+      <text x="370" y="197" text-anchor="middle" fill="#444" font-family="Times New Roman" font-size="12" font-style="italic">Mass = 60 kg (SAME!)</text>
+
+      <defs>
+        <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L9,3 z" fill="#7b1d2c"/>
+        </marker>
+      </defs>
+    </svg>`,
+  plantExp: `
+    <table class="data-table">
+      <caption>Plant Growth Experiment — Variables Summary</caption>
+      <thead><tr><th>Variable Type</th><th>Example in this Experiment</th><th>Memory Hook</th></tr></thead>
+      <tbody>
+        <tr><td>Independent (IV)</td><td>Type of liquid (water vs. juice)</td><td>"I change"</td></tr>
+        <tr><td>Dependent (DV)</td><td>Plant height (cm)</td><td>"Data"</td></tr>
+        <tr><td>Controlled (CV)</td><td>Sunlight, soil type, plant species</td><td>"Constant"</td></tr>
+        <tr><td>Control Group</td><td>Plants watered with plain WATER</td><td>Normal conditions</td></tr>
+        <tr><td>Experimental Group</td><td>Plants watered with special JUICE</td><td>Receives IV</td></tr>
+      </tbody>
+    </table>`,
+  euglenaCycle: `
+    <svg viewBox="0 0 480 240" width="100%" style="max-width:480px;">
+      <!-- Inputs -->
+      <rect x="20" y="30" width="120" height="50" rx="6" fill="#fff4d6" stroke="#b08d3c" stroke-width="1.5"/>
+      <text x="80" y="55" text-anchor="middle" font-family="Times New Roman" font-size="13" font-weight="bold" fill="#6b4a1f">INPUTS</text>
+      <text x="80" y="73" text-anchor="middle" font-family="Times New Roman" font-size="11" fill="#444">Sunlight + CO₂</text>
+
+      <!-- Euglena -->
+      <ellipse cx="240" cy="55" rx="60" ry="35" fill="#a8d8a8" stroke="#1f7a3a" stroke-width="1.5"/>
+      <text x="240" y="52" text-anchor="middle" font-family="Times New Roman" font-size="13" font-weight="bold" fill="#155c2c">EUGLENA</text>
+      <text x="240" y="68" text-anchor="middle" font-family="Times New Roman" font-size="10" fill="#155c2c">(photosynthesis)</text>
+
+      <!-- Outputs -->
+      <rect x="340" y="30" width="120" height="50" rx="6" fill="#e6eef7" stroke="#1a3a5c" stroke-width="1.5"/>
+      <text x="400" y="55" text-anchor="middle" font-family="Times New Roman" font-size="13" font-weight="bold" fill="#1a3a5c">OUTPUTS</text>
+      <text x="400" y="73" text-anchor="middle" font-family="Times New Roman" font-size="10" fill="#444">Biodiesel + Food + O₂</text>
+
+      <!-- Arrows -->
+      <line x1="140" y1="55" x2="175" y2="55" stroke="#444" stroke-width="2" marker-end="url(#a2)"/>
+      <line x1="305" y1="55" x2="340" y2="55" stroke="#444" stroke-width="2" marker-end="url(#a2)"/>
+
+      <!-- Renewable cycle arrow -->
+      <path d="M 400,80 Q 400,180 240,180 Q 80,180 80,80" stroke="#1f7a3a" stroke-width="2" fill="none" stroke-dasharray="5,3" marker-end="url(#a3)"/>
+      <text x="240" y="210" text-anchor="middle" font-family="Times New Roman" font-size="12" font-style="italic" fill="#1f7a3a">Renewable cycle — repeats endlessly</text>
+
+      <defs>
+        <marker id="a2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#444"/></marker>
+        <marker id="a3" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#1f7a3a"/></marker>
+      </defs>
+    </svg>`,
+  trussBridge: `
+    <svg viewBox="0 0 480 180" width="100%" style="max-width:480px;">
+      <!-- Road deck -->
+      <line x1="20" y1="140" x2="460" y2="140" stroke="#1a3a5c" stroke-width="3"/>
+      <!-- Top chord -->
+      <line x1="60" y1="60" x2="420" y2="60" stroke="#1a3a5c" stroke-width="3"/>
+      <!-- Verticals and diagonals (triangles) -->
+      <line x1="60" y1="60" x2="60" y2="140" stroke="#1a3a5c" stroke-width="2"/>
+      <line x1="60" y1="60" x2="120" y2="140" stroke="#1a3a5c" stroke-width="2"/>
+      <line x1="120" y1="140" x2="120" y2="60" stroke="#1a3a5c" stroke-width="2"/>
+      <line x1="120" y1="60" x2="180" y2="140" stroke="#1a3a5c" stroke-width="2"/>
+      <line x1="180" y1="140" x2="180" y2="60" stroke="#1a3a5c" stroke-width="2"/>
+      <line x1="180" y1="60" x2="240" y2="140" stroke="#1a3a5c" stroke-width="2"/>
+      <line x1="240" y1="140" x2="240" y2="60" stroke="#7b1d2c" stroke-width="3"/>
+      <line x1="240" y1="60" x2="300" y2="140" stroke="#1a3a5c" stroke-width="2"/>
+      <line x1="300" y1="140" x2="300" y2="60" stroke="#1a3a5c" stroke-width="2"/>
+      <line x1="300" y1="60" x2="360" y2="140" stroke="#1a3a5c" stroke-width="2"/>
+      <line x1="360" y1="140" x2="360" y2="60" stroke="#1a3a5c" stroke-width="2"/>
+      <line x1="360" y1="60" x2="420" y2="140" stroke="#1a3a5c" stroke-width="2"/>
+      <line x1="420" y1="140" x2="420" y2="60" stroke="#1a3a5c" stroke-width="2"/>
+
+      <!-- U10 marker -->
+      <circle cx="240" cy="60" r="10" fill="#b0301f" stroke="#fff" stroke-width="2"/>
+      <text x="240" y="65" text-anchor="middle" fill="#fff" font-family="Helvetica" font-size="11" font-weight="bold">U10</text>
+      <text x="240" y="40" text-anchor="middle" fill="#b0301f" font-family="Times New Roman" font-size="11" font-weight="bold">FAILED NODE</text>
+
+      <!-- Piers -->
+      <rect x="10" y="140" width="20" height="30" fill="#444"/>
+      <rect x="450" y="140" width="20" height="30" fill="#444"/>
+
+      <!-- Labels -->
+      <text x="60" y="170" text-anchor="middle" font-family="Times New Roman" font-size="10" fill="#666">Tension ↔</text>
+      <text x="420" y="170" text-anchor="middle" font-family="Times New Roman" font-size="10" fill="#666">↔ Compression</text>
+    </svg>`,
+  bridgeTable: `
+    <table class="data-table">
+      <caption>I-35W Bridge Node Safety Analysis — Demand-to-Capacity Ratios</caption>
+      <thead><tr><th>Node</th><th>Ratio</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>U8</td><td>0.55</td><td class="ok">SAFE</td></tr>
+        <tr><td>U9</td><td>0.62</td><td class="ok">SAFE</td></tr>
+        <tr class="highlight"><td>U10</td><td>1.45</td><td class="highlight">UNSAFE — 45% overloaded</td></tr>
+        <tr><td>U11</td><td>0.70</td><td class="ok">SAFE</td></tr>
+      </tbody>
+    </table>`,
+  bridgeChart: `
+    <svg viewBox="0 0 480 240" width="100%" style="max-width:480px;">
+      <!-- Axes -->
+      <line x1="60" y1="200" x2="440" y2="200" stroke="#1a3a5c" stroke-width="2"/>
+      <line x1="60" y1="20" x2="60" y2="200" stroke="#1a3a5c" stroke-width="2"/>
+      <text x="40" y="110" text-anchor="middle" font-family="Times New Roman" font-size="12" fill="#1a3a5c" transform="rotate(-90, 40, 110)">Demand/Capacity Ratio</text>
+      <text x="250" y="230" text-anchor="middle" font-family="Times New Roman" font-size="12" fill="#1a3a5c">Bridge Nodes</text>
+
+      <!-- Safety threshold line at ratio=1.0 (y = 200 - 1.0*scale) -->
+      <!-- scale: 0->200, 1.5->20, so 1 unit = 120px. y=1.0 -> 200-120=80 -->
+      <line x1="60" y1="80" x2="440" y2="80" stroke="#b0301f" stroke-width="2" stroke-dasharray="6,3"/>
+      <text x="445" y="84" font-family="Times New Roman" font-size="11" fill="#b0301f" font-weight="bold">UNSAFE (1.0)</text>
+
+      <!-- Bars: U8=0.55, U9=0.62, U10=1.45, U11=0.70 -->
+      <!-- scale 1 unit = 120 px. Heights: 66, 74, 174, 84 -->
+      <rect x="100" y="134" width="50" height="66" fill="#1f7a3a"/>
+      <text x="125" y="225" text-anchor="middle" font-family="Times New Roman" font-size="12" fill="#1a3a5c">U8</text>
+      <text x="125" y="128" text-anchor="middle" font-family="Times New Roman" font-size="11" fill="#1f7a3a" font-weight="bold">0.55</text>
+
+      <rect x="180" y="126" width="50" height="74" fill="#1f7a3a"/>
+      <text x="205" y="225" text-anchor="middle" font-family="Times New Roman" font-size="12" fill="#1a3a5c">U9</text>
+      <text x="205" y="120" text-anchor="middle" font-family="Times New Roman" font-size="11" fill="#1f7a3a" font-weight="bold">0.62</text>
+
+      <rect x="260" y="26" width="50" height="174" fill="#b0301f"/>
+      <text x="285" y="225" text-anchor="middle" font-family="Times New Roman" font-size="12" fill="#1a3a5c">U10</text>
+      <text x="285" y="20" text-anchor="middle" font-family="Times New Roman" font-size="11" fill="#b0301f" font-weight="bold">1.45</text>
+
+      <rect x="340" y="116" width="50" height="84" fill="#1f7a3a"/>
+      <text x="365" y="225" text-anchor="middle" font-family="Times New Roman" font-size="12" fill="#1a3a5c">U11</text>
+      <text x="365" y="110" text-anchor="middle" font-family="Times New Roman" font-size="11" fill="#1f7a3a" font-weight="bold">0.70</text>
+    </svg>`
+};
+
+/* ============================================================
+   STATE
+   ============================================================ */
+const STATE = {
+  started: false,
+  submitted: false,
+  answers: {},        // {qId: optionIndex}
+  startTime: null,
+  endTime: null,
+  timeLeftSec: 40 * 60,
+  timerInterval: null,
+  studentName: "",
+  studentClass: "",
+  dateStr: ""
+};
+
+/* ============================================================
+   RENDERING
+   ============================================================ */
+function renderSections() {
+  const container = document.getElementById("sectionsContainer");
+  let html = "";
+  SECTIONS.forEach(sec => {
+    const qs = QUESTIONS.filter(q => q.part === sec.part);
+    html += `
+      <div class="section-banner">
+        <div>
+          <div class="part-num">Part ${sec.part} · Cambridge KET-PET Format</div>
+          <div class="part-title">${sec.title}</div>
+          <div class="part-meta"><i>${sec.instruction}</i></div>
+          <div class="part-meta" style="margin-top:6px;">
+            <b>Lesson ${sec.lesson}</b> · K-S-A: ${sec.ksa} · Bloom's: ${sec.bloom} · 5E: ${sec.fiveE} · 21st: ${sec.skill21}
+          </div>
+        </div>
+        <div class="right-info">
+          Questions<br><b>${qs.length}</b>
+        </div>
+      </div>`;
+    qs.forEach(q => { html += renderQuestion(q); });
+  });
+  container.innerHTML = html;
+}
+
+function renderQuestion(q) {
+  const letters = ["A", "B", "C", "D"];
+  let optionsHtml = "";
+  q.options.forEach((opt, i) => {
+    optionsHtml += `
+      <li data-qid="${q.id}" data-idx="${i}" onclick="selectOption(${q.id}, ${i})">
+        <span class="option-letter">${letters[i]}</span>
+        <span class="option-text">${opt}</span>
+        <span class="option-mark"></span>
+      </li>`;
+  });
+
+  let visualHtml = "";
+  if (q.visual && VISUALS[q.visual]) {
+    visualHtml = `<div class="visual">${VISUALS[q.visual]}</div>`;
+  }
+
+  return `
+    <div class="question-card" id="qcard-${q.id}">
+      <div class="q-head">
+        <div style="flex:1;">
+          <span class="q-num">Q${q.id}.</span>
+          <span class="q-stem">${q.stem}</span>
+          <div class="q-badges">
+            <span class="badge ${q.ksa.toLowerCase()}">${q.ksa}</span>
+            <span class="badge bloom">Bloom: ${q.bloom}</span>
+            <span class="badge 5e">5E: ${q.fiveE}</span>
+            <span class="badge c21">21C: ${q.skill21}</span>
+          </div>
+        </div>
+      </div>
+      ${visualHtml}
+      <ul class="options" id="opts-${q.id}">${optionsHtml}</ul>
+      <div class="feedback" id="fb-${q.id}"></div>
+    </div>`;
+}
+
+function renderGlossary() {
+  const c = document.getElementById("glossContent");
+  let html = "";
+  GLOSSARY.forEach(g => {
+    html += `
+      <div class="term">
+        <b>${g.en}</b> — <span class="th">${g.th}</span><br>
+        <span style="font-size:12px; color:#555;">${g.def}</span>
+      </div>`;
+  });
+  c.innerHTML = html;
+}
+
+/* ============================================================
+   INTERACTION
+   ============================================================ */
+function selectOption(qid, idx) {
+  if (STATE.submitted) return;
+  STATE.answers[qid] = idx;
+  // Update UI
+  const ul = document.getElementById("opts-" + qid);
+  ul.querySelectorAll("li").forEach((li, i) => {
+    li.classList.remove("selected");
+    if (i === idx) li.classList.add("selected");
+  });
+  updateProgress();
+}
+
+function updateProgress() {
+  const answered = Object.keys(STATE.answers).length;
+  document.getElementById("answeredCount").textContent = answered;
+  document.getElementById("remainingCount").textContent = 45 - answered;
+}
+
+function toggleGlossary() {
+  document.getElementById("glossPanel").classList.toggle("show");
+}
+
+/* ============================================================
+   EXAM FLOW
+   ============================================================ */
+function startExam() {
+  const name = document.getElementById("studentName").value.trim();
+  const cls = document.getElementById("studentClass").value.trim();
+  if (!name) {
+    alert("Please enter your name before beginning the examination.");
+    return;
+  }
+  STATE.studentName = name;
+  STATE.studentClass = cls || "(not specified)";
+  STATE.dateStr = new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "long", year: "numeric" });
+  STATE.started = true;
+  STATE.startTime = Date.now();
+
+  document.getElementById("startScreen").style.display = "none";
+  document.getElementById("examBody").style.display = "block";
+  document.getElementById("submitBar").style.display = "flex";
+  document.getElementById("glossToggle").style.display = "block";
+  document.getElementById("candName").textContent = name;
+  document.getElementById("candClass").textContent = STATE.studentClass;
+  document.getElementById("candDate").textContent = STATE.dateStr;
+
+  renderSections();
+  renderGlossary();
+  startTimer();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function startTimer() {
+  STATE.timerInterval = setInterval(() => {
+    STATE.timeLeftSec--;
+    updateTimerDisplay();
+    if (STATE.timeLeftSec <= 0) {
+      clearInterval(STATE.timerInterval);
+      alert("⏰ Time is up! The examination will be submitted automatically.");
+      submitExam(true);
+    }
+  }, 1000);
+  updateTimerDisplay();
+}
+
+function updateTimerDisplay() {
+  const m = Math.floor(STATE.timeLeftSec / 60);
+  const s = STATE.timeLeftSec % 60;
+  const t = document.getElementById("timer");
+  t.textContent = `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+  t.classList.remove("warn", "danger");
+  if (STATE.timeLeftSec <= 60) t.classList.add("danger");
+  else if (STATE.timeLeftSec <= 300) t.classList.add("warn");
+}
+
+function submitExam(autoSubmitted = false) {
+  if (STATE.submitted) return;
+  if (!autoSubmitted) {
+    const answered = Object.keys(STATE.answers).length;
+    if (answered < 45) {
+      if (!confirm(`You have answered ${answered} of 45 questions. ${45 - answered} questions are still unanswered. Submit anyway?`)) return;
+    }
+  }
+  STATE.submitted = true;
+  STATE.endTime = Date.now();
+  if (STATE.timerInterval) clearInterval(STATE.timerInterval);
+  gradeExam();
+  showResults();
+}
+
+/* ============================================================
+   GRADING
+   ============================================================ */
+function gradeExam() {
+  STATE.results = QUESTIONS.map(q => {
+    const studentAns = STATE.answers.hasOwnProperty(q.id) ? STATE.answers[q.id] : null;
+    const correct = studentAns === q.correct;
+    return {
+      id: q.id, part: q.part, lesson: q.lesson,
+      ksa: q.ksa, bloom: q.bloom, fiveE: q.fiveE, skill21: q.skill21,
+      stem: q.stem,
+      studentAns: studentAns,
+      correctIdx: q.correct,
+      correct: correct,
+      unanswered: studentAns === null,
+      explanation: q.explanation
+    };
+  });
+  STATE.score = STATE.results.filter(r => r.correct).length;
+  STATE.pct = Math.round((STATE.score / 45) * 100);
+
+  // Reveal correct/incorrect in the question cards
+  STATE.results.forEach(r => {
+    const card = document.getElementById("qcard-" + r.id);
+    if (!card) return;
+    card.classList.remove("correct", "incorrect", "unanswered");
+    if (r.unanswered) card.classList.add("unanswered");
+    else if (r.correct) card.classList.add("correct");
+    else card.classList.add("incorrect");
+
+    const ul = document.getElementById("opts-" + r.id);
+    ul.querySelectorAll("li").forEach((li, i) => {
+      li.classList.remove("selected", "selected-correct", "selected-incorrect", "reveal-correct", "reveal-incorrect");
+      if (i === r.correctIdx) {
+        if (i === r.studentAns) li.classList.add("selected-correct");
+        else li.classList.add("reveal-correct");
+        li.querySelector(".option-mark").textContent = "✓";
+      } else if (i === r.studentAns) {
+        li.classList.add("selected-incorrect");
+        li.querySelector(".option-mark").textContent = "✗";
+      }
+    });
+
+    const fb = document.getElementById("fb-" + r.id);
+    fb.classList.add("show");
+    if (r.unanswered) {
+      fb.classList.add("incorrect");
+      fb.innerHTML = `<b>No answer submitted.</b> Correct answer: <b>${["A","B","C","D"][r.correctIdx]}</b>. ${r.explanation}`;
+    } else if (r.correct) {
+      fb.classList.add("correct");
+      fb.innerHTML = `<b>✓ Correct.</b> ${r.explanation}`;
+    } else {
+      fb.classList.add("incorrect");
+      fb.innerHTML = `<b>✗ Incorrect.</b> Correct answer: <b>${["A","B","C","D"][r.correctIdx]}</b>. ${r.explanation}`;
+    }
+  });
+}
+
+function showResults() {
+  const m = document.getElementById("resultsModal");
+  document.getElementById("resultMeta").innerHTML =
+    `<b>Candidate:</b> ${STATE.studentName} &nbsp;|&nbsp; <b>Class:</b> ${STATE.studentClass} &nbsp;|&nbsp; <b>Date:</b> ${STATE.dateStr} &nbsp;|&nbsp; <b>Time used:</b> ${formatDuration(STATE.endTime - STATE.startTime)}`;
+  document.getElementById("scoreNum").textContent = STATE.score;
+  document.getElementById("scorePct").textContent = STATE.pct + "%";
+  let verdict = "";
+  if (STATE.pct >= 90) verdict = "Outstanding — Distinction (Cambridge Grade A)";
+  else if (STATE.pct >= 80) verdict = "Excellent — Merit (Cambridge Grade B)";
+  else if (STATE.pct >= 70) verdict = "Good — Pass (Cambridge Grade C)";
+  else if (STATE.pct >= 60) verdict = "Pass — Satisfactory";
+  else verdict = "Below pass — needs improvement";
+  document.getElementById("scoreVerdict").textContent = verdict;
+
+  // Section results
+  let secHtml = "";
+  SECTIONS.forEach(sec => {
+    const rs = STATE.results.filter(r => r.part === sec.part);
+    const correct = rs.filter(r => r.correct).length;
+    const pct = Math.round((correct / rs.length) * 100);
+    secHtml += `
+      <div class="section-results">
+        <h3>Part ${sec.part}: ${sec.title}</h3>
+        <table>
+          <tr><th>Section</th><th>Correct</th><th>Total</th><th>%</th><th>Verdict</th></tr>
+          <tr>
+            <td>Part ${sec.part}</td>
+            <td>${correct}</td>
+            <td>${rs.length}</td>
+            <td>${pct}%</td>
+            <td>${pct >= 70 ? "Strong" : pct >= 50 ? "Developing" : "Needs work"}</td>
+          </tr>
+        </table>
+      </div>`;
+  });
+  document.getElementById("sectionResultsContainer").innerHTML = secHtml;
+  m.classList.add("show");
+}
+
+function formatDuration(ms) {
+  const totalSec = Math.floor(ms / 1000);
+  const m = Math.floor(totalSec / 60);
+  const s = totalSec % 60;
+  return `${m}m ${s}s`;
+}
+
+/* ============================================================
+   WORD GRADING REPORT GENERATION (using docx.js)
+   ============================================================ */
+async function downloadReport() {
+  if (!window.docx) {
+    alert("Word library still loading. Please wait a moment and try again.");
+    return;
+  }
+  const D = window.docx;
+  const {
+    Document, Packer, Paragraph, TextRun, HeadingLevel, AlignmentType,
+    Table, TableRow, TableCell, WidthType, BorderStyle,
+    ShadingType, PageBreak, Footer, Header, PageNumber, NumberFormat,
+    TabStopType, TabStopPosition, LevelFormat, convertInchesToTwip
+  } = D;
+
+  // ----- Cover -----
+  const cover = [
+    new Paragraph({ spacing: { before: 2400 }, alignment: AlignmentType.CENTER, children: [
+      new TextRun({ text: "NEOSCIENCE Level 1 — Module 1", bold: true, size: 36, color: "1A3A5C", font: "Times New Roman" })
+    ]}),
+    new Paragraph({ alignment: AlignmentType.CENTER, children: [
+      new TextRun({ text: "Automated Grading Report", italics: true, size: 28, color: "7B1D2C", font: "Times New Roman" })
+    ]}),
+    new Paragraph({ spacing: { before: 200 }, alignment: AlignmentType.CENTER, children: [
+      new TextRun({ text: "Measuring & Conducting Science", size: 22, color: "444444", font: "Times New Roman" })
+    ]}),
+    new Paragraph({ alignment: AlignmentType.CENTER, children: [
+      new TextRun({ text: "Lessons 4 – 8  ·  KET-PET Style Examination  ·  Grade 7 Bilingual Programme", size: 18, color: "777777", italics: true, font: "Times New Roman" })
+    ]}),
+    new Paragraph({ spacing: { before: 1200 }, alignment: AlignmentType.CENTER, children: [
+      new TextRun({ text: "─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─", size: 18, color: "B08D3C", font: "Times New Roman" })
+    ]}),
+    new Paragraph({ spacing: { before: 400 }, alignment: AlignmentType.CENTER, children: [
+      new TextRun({ text: "Candidate:  ", size: 22, color: "1A3A5C", font: "Times New Roman" }),
+      new TextRun({ text: STATE.studentName, bold: true, size: 22, color: "1A3A5C", font: "Times New Roman" })
+    ]}),
+    new Paragraph({ alignment: AlignmentType.CENTER, children: [
+      new TextRun({ text: "Class:  ", size: 18, color: "444", font: "Times New Roman" }),
+      new TextRun({ text: STATE.studentClass, size: 18, color: "444", font: "Times New Roman" })
+    ]}),
+    new Paragraph({ alignment: AlignmentType.CENTER, children: [
+      new TextRun({ text: "Date of Examination:  ", size: 18, color: "444", font: "Times New Roman" }),
+      new TextRun({ text: STATE.dateStr, size: 18, color: "444", font: "Times New Roman" })
+    ]}),
+    new Paragraph({ alignment: AlignmentType.CENTER, children: [
+      new TextRun({ text: "Time Used:  ", size: 18, color: "444", font: "Times New Roman" }),
+      new TextRun({ text: formatDuration(STATE.endTime - STATE.startTime), size: 18, color: "444", font: "Times New Roman" })
+    ]}),
+    new Paragraph({ spacing: { before: 800 }, alignment: AlignmentType.CENTER, children: [
+      new TextRun({ text: "Total Score:  ", size: 26, color: "1A3A5C", font: "Times New Roman" }),
+      new TextRun({ text: `${STATE.score} / 45  (${STATE.pct}%)`, bold: true, size: 32, color: "7B1D2C", font: "Times New Roman" })
+    ]}),
+    new Paragraph({ alignment: AlignmentType.CENTER, children: [
+      new TextRun({ text: getVerdict(STATE.pct), italics: true, size: 20, color: "1F7A3A", font: "Times New Roman" })
+    ]}),
+    new Paragraph({ children: [new PageBreak()] })
+  ];
+
+  // ----- Section 1: Executive Summary -----
+  const execSummary = [
+    new Paragraph({
+      heading: HeadingLevel.HEADING_1,
+      spacing: { before: 200, after: 120 },
+      children: [new TextRun({ text: "1.  Executive Summary", bold: true, size: 28, color: "1A3A5C", font: "Times New Roman" })]
+    }),
+    new Paragraph({
+      spacing: { after: 160, line: 312 },
+      alignment: AlignmentType.JUSTIFIED,
+      children: [
+        new TextRun({ text: `This report presents an item-level analysis of ${STATE.studentName}'s performance on the NEOSCIENCE Level 1 Module 1 examination. The examination consisted of 45 multiple-choice questions organised into five KET-PET-format parts covering Lessons 4–8 of the module. Each question was tagged using the Knowledge-Skills-Attitude (K-S-A) framework, Bloom's Taxonomy, the 5E + Problem-Based Learning framework, and the four 21st-century skills most relevant to Grade 7 science learners. The candidate scored `, size: 22, font: "Times New Roman" }),
+        new TextRun({ text: `${STATE.score} out of 45 (${STATE.pct}%)`, bold: true, size: 22, font: "Times New Roman" }),
+        new TextRun({ text: `, which corresponds to a verdict of "${getVerdict(STATE.pct)}". Of the 45 questions, ${STATE.results.filter(r=>r.correct).length} were answered correctly, ${STATE.results.filter(r=>!r.correct && !r.unanswered).length} were answered incorrectly, and ${STATE.results.filter(r=>r.unanswered).length} were left unanswered. The breakdown by part, by lesson, by Bloom's level, and by K-S-A category is presented in the following sections, followed by a per-section narrative of strengths, weaknesses, and targeted improvement actions.`, size: 22, font: "Times New Roman" })
+      ]
+    }),
+    // Summary metrics table
+    new Paragraph({ spacing: { before: 100, after: 80 }, children: [
+      new TextRun({ text: "Summary Metrics", bold: true, size: 22, color: "1A3A5C", font: "Times New Roman" })
+    ]}),
+    buildSummaryTable(D)
+  ];
+
+  // ----- Section 2: Per-Section Scores -----
+  const sectionScores = [
+    new Paragraph({ children: [new PageBreak()] }),
+    new Paragraph({
+      heading: HeadingLevel.HEADING_1,
+      spacing: { before: 200, after: 120 },
+      children: [new TextRun({ text: "2.  Per-Section Score Breakdown", bold: true, size: 28, color: "1A3A5C", font: "Times New Roman" })]
+    }),
+    new Paragraph({
+      spacing: { after: 160, line: 312 },
+      alignment: AlignmentType.JUSTIFIED,
+      children: [new TextRun({ text: "The table below shows the candidate's performance in each of the five KET-PET parts. Each part corresponds to one lesson of Module 1 and was designed to assess a balanced mix of Knowledge, Skills, and Attitude outcomes across multiple Bloom's levels.", size: 22, font: "Times New Roman" })]
+    }),
+    buildSectionScoresTable(D)
+  ];
+
+  // ----- Section 3: Item Analysis -----
+  const itemAnalysis = [
+    new Paragraph({ children: [new PageBreak()] }),
+    new Paragraph({
+      heading: HeadingLevel.HEADING_1,
+      spacing: { before: 200, after: 120 },
+      children: [new TextRun({ text: "3.  Item Analysis — All 45 Questions", bold: true, size: 28, color: "1A3A5C", font: "Times New Roman" })]
+    }),
+    new Paragraph({
+      spacing: { after: 160, line: 312 },
+      alignment: AlignmentType.JUSTIFIED,
+      children: [new TextRun({ text: "The full item analysis below shows every question with its framework tags, the candidate's answer, the correct answer, and whether the response was correct. Use this table to identify which specific items require re-teaching.", size: 22, font: "Times New Roman" })]
+    }),
+    buildItemAnalysisTable(D)
+  ];
+
+  // ----- Section 4: Section-Wise Strengths, Weaknesses, Improvement -----
+  const sectionNarratives = [
+    new Paragraph({ children: [new PageBreak()] }),
+    new Paragraph({
+      heading: HeadingLevel.HEADING_1,
+      spacing: { before: 200, after: 120 },
+      children: [new TextRun({ text: "4.  Section-Wise Strengths, Weaknesses & Improvement Actions", bold: true, size: 28, color: "1A3A5C", font: "Times New Roman" })]
+    })
+  ];
+
+  SECTIONS.forEach(sec => {
+    const rs = STATE.results.filter(r => r.part === sec.part);
+    const correct = rs.filter(r => r.correct).length;
+    const pct = Math.round((correct / rs.length) * 100);
+    const wrongItems = rs.filter(r => !r.correct).map(r => "Q" + r.id);
+    const ksaCovered = [...new Set(rs.map(r => r.ksa))];
+    const bloomCovered = [...new Set(rs.map(r => r.bloom))];
+    const fiveECovered = [...new Set(rs.map(r => r.fiveE))];
+
+    // Generate narrative
+    let strengths = "";
+    let weaknesses = "";
+    let improvement = "";
+
+    if (pct >= 80) {
+      strengths = `The candidate demonstrated strong mastery of ${sec.title} (${pct}%). Particular strength was shown in applying the ${bloomCovered.join(", ")} thinking levels and in the ${ksaCovered.join(", ")} domains. The candidate correctly handled ${correct} of ${rs.length} items, indicating that the core concepts of Lesson ${sec.lesson} are well established.`;
+      weaknesses = wrongItems.length > 0 ? `Minor slips occurred on: ${wrongItems.join(", ")}. These were typically questions requiring careful reading of distractors or multi-step reasoning rather than gaps in knowledge.` : `No significant weaknesses detected in this section.`;
+      improvement = `To consolidate mastery, the candidate should attempt extension problems that require transfer of these concepts to novel contexts (e.g. designing an original experiment, or applying the same SI prefixes to unfamiliar quantities). Peer-tutoring a classmate on this section would further deepen understanding.`;
+    } else if (pct >= 60) {
+      strengths = `The candidate showed a satisfactory grasp of ${sec.title} (${pct}%). Strengths were evident on items targeting ${ksaCovered.filter(k => k !== "A").join(", ")} outcomes, particularly at the ${bloomCovered.filter(b => b === "Remember" || b === "Understand").join(", ")} levels. The candidate correctly answered ${correct} of ${rs.length} questions.`;
+      weaknesses = `Items missed: ${wrongItems.length > 0 ? wrongItems.join(", ") : "none"}. These errors cluster around ${bloomCovered.filter(b => b === "Apply" || b === "Analyze" || b === "Evaluate").join(", ")} thinking levels and suggest that recall is solid but transfer to new contexts needs work.`;
+      improvement = `Re-watch Lesson ${sec.lesson} slides focusing on worked examples, then re-attempt the missed questions without looking at the answer key. Practise two additional questions per missed item using the same concept. Bring specific questions to the next class for clarification.`;
+    } else {
+      strengths = `Even in this weaker section (${pct}%), the candidate correctly answered ${correct} of ${rs.length} questions, showing that some foundational concepts from Lesson ${sec.lesson} are partially in place — particularly ${bloomCovered.filter(b => b === "Remember").join(", ")}-level recall.`;
+      weaknesses = `Items missed: ${wrongItems.length > 0 ? wrongItems.join(", ") : "none"}. The number of incorrect answers (${rs.length - correct}) indicates significant gaps in the ${ksaCovered.join(", ")} domains for this lesson, and the candidate may benefit from a structured re-teach rather than independent review.`;
+      improvement = `Schedule a 30-minute re-teach session with the teacher on Lesson ${sec.lesson}. Use the 5E Engage–Explore stages first (concrete examples), then re-attempt the missed questions. For each missed item, write a one-sentence summary of WHY the correct answer is correct. Re-test on this lesson in one week.`;
+    }
+
+    sectionNarratives.push(
+      new Paragraph({
+        heading: HeadingLevel.HEADING_2,
+        spacing: { before: 280, after: 100 },
+        children: [
+          new TextRun({ text: `4.${sec.part}  Part ${sec.part}: ${sec.title}`, bold: true, size: 24, color: "7B1D2C", font: "Times New Roman" })
+        ]
+      }),
+      new Paragraph({ spacing: { after: 100 }, children: [
+        new TextRun({ text: `Score: ${correct}/${rs.length} (${pct}%)  ·  Lesson ${sec.lesson}  ·  K-S-A: ${sec.ksa}  ·  Bloom's: ${sec.bloom}  ·  5E: ${sec.fiveE}  ·  21st: ${sec.skill21}`, italics: true, size: 18, color: "555555", font: "Times New Roman" })
+      ]}),
+      new Paragraph({ spacing: { after: 80 }, children: [
+        new TextRun({ text: "Strengths:  ", bold: true, size: 22, color: "1F7A3A", font: "Times New Roman" }),
+        new TextRun({ text: strengths, size: 22, font: "Times New Roman" })
+      ]}),
+      new Paragraph({ spacing: { after: 80, line: 312 }, alignment: AlignmentType.JUSTIFIED, children: [
+        new TextRun({ text: "Weaknesses:  ", bold: true, size: 22, color: "B0301F", font: "Times New Roman" }),
+        new TextRun({ text: weaknesses, size: 22, font: "Times New Roman" })
+      ]}),
+      new Paragraph({ spacing: { after: 160, line: 312 }, alignment: AlignmentType.JUSTIFIED, children: [
+        new TextRun({ text: "Areas for Improvement:  ", bold: true, size: 22, color: "1A3A5C", font: "Times New Roman" }),
+        new TextRun({ text: improvement, size: 22, font: "Times New Roman" })
+      ]})
+    );
+  });
+
+  // ----- Section 5: Framework Coverage Matrix -----
+  const frameworkMatrix = [
+    new Paragraph({ children: [new PageBreak()] }),
+    new Paragraph({
+      heading: HeadingLevel.HEADING_1,
+      spacing: { before: 200, after: 120 },
+      children: [new TextRun({ text: "5.  Framework Coverage Matrix", bold: true, size: 28, color: "1A3A5C", font: "Times New Roman" })]
+    }),
+    new Paragraph({
+      spacing: { after: 160, line: 312 },
+      alignment: AlignmentType.JUSTIFIED,
+      children: [new TextRun({ text: "This matrix shows the candidate's performance broken down by the four pedagogical frameworks used to design the examination. Cells show correct/total questions in that category. Use this to identify whether errors cluster in a particular cognitive level, K-S-A domain, 5E stage, or 21st-century skill.", size: 22, font: "Times New Roman" })]
+    }),
+    buildKsaTable(D),
+    new Paragraph({ spacing: { before: 200, after: 80 }, children: [
+      new TextRun({ text: "Bloom's Taxonomy Performance", bold: true, size: 22, color: "1A3A5C", font: "Times New Roman" })
+    ]}),
+    buildBloomTable(D),
+    new Paragraph({ spacing: { before: 200, after: 80 }, children: [
+      new TextRun({ text: "5E + PBL Stage Performance", bold: true, size: 22, color: "1A3A5C", font: "Times New Roman" })
+    ]}),
+    build5ETable(D),
+    new Paragraph({ spacing: { before: 200, after: 80 }, children: [
+      new TextRun({ text: "21st-Century Skills Performance", bold: true, size: 22, color: "1A3A5C", font: "Times New Roman" })
+    ]}),
+    build21CTable(D)
+  ];
+
+  // ----- Section 6: Action Plan -----
+  const actionPlan = [
+    new Paragraph({ children: [new PageBreak()] }),
+    new Paragraph({
+      heading: HeadingLevel.HEADING_1,
+      spacing: { before: 200, after: 120 },
+      children: [new TextRun({ text: "6.  Personalised Improvement Action Plan", bold: true, size: 28, color: "1A3A5C", font: "Times New Roman" })]
+    }),
+    new Paragraph({
+      spacing: { after: 160, line: 312 },
+      alignment: AlignmentType.JUSTIFIED,
+      children: [new TextRun({ text: "Based on the candidate's performance across all 45 items, the following prioritised action plan is recommended. Actions are sequenced from most urgent (lowest-scoring areas) to consolidation (highest-scoring areas). Each action includes a specific resource, expected time, and success criterion.", size: 22, font: "Times New Roman" })]
+    }),
+    buildActionPlanTable(D)
+  ];
+
+  // ----- Footer note -----
+  const closingNote = [
+    new Paragraph({ spacing: { before: 400 }, children: [new TextRun({ text: "─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─", color: "B08D3C", size: 18, font: "Times New Roman" })], alignment: AlignmentType.CENTER }),
+    new Paragraph({
+      spacing: { before: 80, after: 80, line: 312 },
+      alignment: AlignmentType.CENTER,
+      children: [
+        new TextRun({ text: "Report generated automatically by the NEOSCIENCE Module 1 KET-PET Examination System. ", italics: true, size: 18, color: "777777", font: "Times New Roman" }),
+        new TextRun({ text: `Generated on ${new Date().toLocaleString("en-GB")}.`, italics: true, size: 18, color: "777777", font: "Times New Roman" })
+      ]
+    })
+  ];
+
+  // ----- Build document -----
+  const doc = new Document({
+    styles: {
+      default: {
+        document: {
+          run: { font: "Times New Roman", size: 22 },
+          paragraph: { spacing: { line: 312 } }
+        }
+      }
+    },
+    sections: [{
+      properties: {
+        page: {
+          margin: { top: 1440, bottom: 1440, left: 1440, right: 1440 }
+        }
+      },
+      headers: {
+        default: new Header({
+          children: [new Paragraph({
+            alignment: AlignmentType.RIGHT,
+            children: [
+              new TextRun({ text: "NEOSCIENCE Module 1  ·  Grading Report  ·  ", italics: true, size: 16, color: "777777", font: "Times New Roman" }),
+              new TextRun({ text: STATE.studentName, italics: true, size: 16, color: "777777", font: "Times New Roman" })
+            ]
+          })]
+        })
+      },
+      footers: {
+        default: new Footer({
+          children: [new Paragraph({
+            alignment: AlignmentType.CENTER,
+            children: [
+              new TextRun({ text: "Page ", size: 16, color: "777777", font: "Times New Roman" }),
+              new TextRun({ children: [PageNumber.CURRENT], size: 16, color: "777777", font: "Times New Roman" }),
+              new TextRun({ text: " of ", size: 16, color: "777777", font: "Times New Roman" }),
+              new TextRun({ children: [PageNumber.TOTAL_PAGES], size: 16, color: "777777", font: "Times New Roman" })
+            ]
+          })]
+        })
+      },
+      children: [
+        ...cover,
+        ...execSummary,
+        ...sectionScores,
+        ...itemAnalysis,
+        ...sectionNarratives,
+        ...frameworkMatrix,
+        ...actionPlan,
+        ...closingNote
+      ]
+    }]
+  });
+
+  // ----- Pack and download -----
+  try {
+    const blob = await Packer.toBlob(doc);
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `Grading_Report_${STATE.studentName.replace(/\s+/g,"_")}_${STATE.dateStr.replace(/[,\s]/g,"-")}.docx`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  } catch (e) {
+    alert("Error generating report: " + e.message);
+    console.error(e);
+  }
+}
+
+/* ----- Helper: get verdict ----- */
+function getVerdict(pct) {
+  if (pct >= 90) return "Outstanding — Distinction (Cambridge Grade A)";
+  if (pct >= 80) return "Excellent — Merit (Cambridge Grade B)";
+  if (pct >= 70) return "Good — Pass (Cambridge Grade C)";
+  if (pct >= 60) return "Pass — Satisfactory";
+  return "Below pass — needs improvement";
+}
+
+/* ----- Helper: build summary table ----- */
+function buildSummaryTable(D) {
+  const { Table, TableRow, TableCell, WidthType, BorderStyle, Paragraph, TextRun, AlignmentType, ShadingType } = D;
+  const border = { style: BorderStyle.SINGLE, size: 4, color: "D8D2C4" };
+  const cellBorders = { top: border, bottom: border, left: border, right: border };
+
+  const mkCell = (text, opts = {}) => new TableCell({
+    borders: cellBorders,
+    shading: opts.bg ? { type: ShadingType.CLEAR, fill: opts.bg, color: "auto" } : undefined,
+    margins: { top: 80, bottom: 80, left: 120, right: 120 },
+    width: { size: opts.w || 50, type: WidthType.PERCENTAGE },
+    children: [new Paragraph({
+      alignment: opts.align || AlignmentType.LEFT,
+      children: [new TextRun({ text: text, bold: opts.bold || false, size: opts.size || 20, color: opts.color || "1A1A1A", font: "Times New Roman" })]
+    })]
+  });
+
+  const rows = [
+    new TableRow({ tableHeader: true, children: [
+      mkCell("Metric", { bg: "1A3A5C", color: "FFFFFF", bold: true, w: 50 }),
+      mkCell("Value", { bg: "1A3A5C", color: "FFFFFF", bold: true, w: 50 })
+    ]}),
+    new TableRow({ children: [mkCell("Total Score"), mkCell(`${STATE.score} / 45`, { bold: true })] }),
+    new TableRow({ children: [mkCell("Percentage", { bg: "F5F1E8" }), mkCell(`${STATE.pct}%`, { bg: "F5F1E8", bold: true })] }),
+    new TableRow({ children: [mkCell("Correct Answers"), mkCell(`${STATE.results.filter(r=>r.correct).length}`)] }),
+    new TableRow({ children: [mkCell("Incorrect Answers", { bg: "F5F1E8" }), mkCell(`${STATE.results.filter(r=>!r.correct && !r.unanswered).length}`, { bg: "F5F1E8" })] }),
+    new TableRow({ children: [mkCell("Unanswered"), mkCell(`${STATE.results.filter(r=>r.unanswered).length}`)] }),
+    new TableRow({ children: [mkCell("Time Used", { bg: "F5F1E8" }), mkCell(formatDuration(STATE.endTime - STATE.startTime), { bg: "F5F1E8" })] }),
+    new TableRow({ children: [mkCell("Verdict"), mkCell(getVerdict(STATE.pct), { bold: true, color: STATE.pct >= 60 ? "1F7A3A" : "B0301F" })] })
+  ];
+
+  return new Table({
+    width: { size: 100, type: WidthType.PERCENTAGE },
+    rows: rows
+  });
+}
+
+/* ----- Helper: section scores table ----- */
+function buildSectionScoresTable(D) {
+  const { Table, TableRow, TableCell, WidthType, BorderStyle, Paragraph, TextRun, AlignmentType, ShadingType } = D;
+  const border = { style: BorderStyle.SINGLE, size: 4, color: "D8D2C4" };
+  const cellBorders = { top: border, bottom: border, left: border, right: border };
+  const mkCell = (text, opts = {}) => new TableCell({
+    borders: cellBorders,
+    shading: opts.bg ? { type: ShadingType.CLEAR, fill: opts.bg, color: "auto" } : undefined,
+    margins: { top: 80, bottom: 80, left: 100, right: 100 },
+    width: { size: opts.w || 14, type: WidthType.PERCENTAGE },
+    children: [new Paragraph({
+      alignment: opts.align || AlignmentType.CENTER,
+      children: [new TextRun({ text: text, bold: opts.bold || false, size: opts.size || 20, color: opts.color || "1A1A1A", font: "Times New Roman" })]
+    })]
+  });
+
+  const headerRow = new TableRow({ tableHeader: true, children: [
+    mkCell("Part", { bg: "1A3A5C", color: "FFFFFF", bold: true, w: 8 }),
+    mkCell("Lesson", { bg: "1A3A5C", color: "FFFFFF", bold: true, w: 8 }),
+    mkCell("Title", { bg: "1A3A5C", color: "FFFFFF", bold: true, w: 38, align: AlignmentType.LEFT }),
+    mkCell("Correct", { bg: "1A3A5C", color: "FFFFFF", bold: true, w: 12 }),
+    mkCell("Total", { bg: "1A3A5C", color: "FFFFFF", bold: true, w: 10 }),
+    mkCell("%", { bg: "1A3A5C", color: "FFFFFF", bold: true, w: 10 }),
+    mkCell("Verdict", { bg: "1A3A5C", color: "FFFFFF", bold: true, w: 14 })
+  ]});
+
+  const dataRows = SECTIONS.map(sec => {
+    const rs = STATE.results.filter(r => r.part === sec.part);
+    const correct = rs.filter(r => r.correct).length;
+    const pct = Math.round((correct / rs.length) * 100);
+    const verdict = pct >= 70 ? "Strong" : pct >= 50 ? "Developing" : "Needs work";
+    const vColor = pct >= 70 ? "1F7A3A" : pct >= 50 ? "B5651D" : "B0301F";
+    const bg = sec.part % 2 === 0 ? "F5F1E8" : undefined;
+    return new TableRow({ children: [
+      mkCell(`Part ${sec.part}`, { bg, bold: true }),
+      mkCell(`L${sec.lesson}`, { bg }),
+      mkCell(sec.title, { bg, align: AlignmentType.LEFT }),
+      mkCell(`${correct}`, { bg, bold: true, color: "1F7A3A" }),
+      mkCell(`${rs.length}`, { bg }),
+      mkCell(`${pct}%`, { bg, bold: true }),
+      mkCell(verdict, { bg, color: vColor, bold: true })
+    ]});
+  });
+
+  return new Table({ width: { size: 100, type: WidthType.PERCENTAGE }, rows: [headerRow, ...dataRows] });
+}
+
+/* ----- Helper: item analysis table ----- */
+function buildItemAnalysisTable(D) {
+  const { Table, TableRow, TableCell, WidthType, BorderStyle, Paragraph, TextRun, AlignmentType, ShadingType } = D;
+  const border = { style: BorderStyle.SINGLE, size: 3, color: "D8D2C4" };
+  const cellBorders = { top: border, bottom: border, left: border, right: border };
+  const mkCell = (text, opts = {}) => new TableCell({
+    borders: cellBorders,
+    shading: opts.bg ? { type: ShadingType.CLEAR, fill: opts.bg, color: "auto" } : undefined,
+    margins: { top: 60, bottom: 60, left: 80, right: 80 },
+    width: { size: opts.w || 10, type: WidthType.PERCENTAGE },
+    children: [new Paragraph({
+      alignment: opts.align || AlignmentType.CENTER,
+      children: [new TextRun({ text: text, bold: opts.bold || false, size: opts.size || 16, color: opts.color || "1A1A1A", font: "Times New Roman" })]
+    })]
+  });
+
+  const headerRow = new TableRow({ tableHeader: true, children: [
+    mkCell("Q#", { bg: "1A3A5C", color: "FFFFFF", bold: true, w: 5 }),
+    mkCell("Part", { bg: "1A3A5C", color: "FFFFFF", bold: true, w: 5 }),
+    mkCell("L", { bg: "1A3A5C", color: "FFFFFF", bold: true, w: 4 }),
+    mkCell("KSA", { bg: "1A3A5C", color: "FFFFFF", bold: true, w: 5 }),
+    mkCell("Bloom", { bg: "1A3A5C", color: "FFFFFF", bold: true, w: 12 }),
+    mkCell("5E", { bg: "1A3A5C", color: "FFFFFF", bold: true, w: 10 }),
+    mkCell("21C Skill", { bg: "1A3A5C", color: "FFFFFF", bold: true, w: 16 }),
+    mkCell("Your", { bg: "1A3A5C", color: "FFFFFF", bold: true, w: 6 }),
+    mkCell("Correct", { bg: "1A3A5C", color: "FFFFFF", bold: true, w: 7 }),
+    mkCell("Result", { bg: "1A3A5C", color: "FFFFFF", bold: true, w: 10 }),
+    mkCell("Item Stem (short)", { bg: "1A3A5C", color: "FFFFFF", bold: true, w: 20, align: AlignmentType.LEFT })
+  ]});
+
+  const rows = STATE.results.map((r, idx) => {
+    const bg = idx % 2 === 0 ? undefined : "FAF8F2";
+    const letters = ["A","B","C","D"];
+    const yourAns = r.unanswered ? "—" : letters[r.studentAns];
+    const correctAns = letters[r.correctIdx];
+    const result = r.unanswered ? "SKIP" : (r.correct ? "✓" : "✗");
+    const resultColor = r.correct ? "1F7A3A" : (r.unanswered ? "B5651D" : "B0301F");
+    const shortStem = r.stem.length > 60 ? r.stem.substring(0, 60) + "…" : r.stem;
+    return new TableRow({ children: [
+      mkCell(`${r.id}`, { bg, bold: true }),
+      mkCell(`${r.part}`, { bg }),
+      mkCell(`${r.lesson}`, { bg }),
+      mkCell(r.ksa, { bg, bold: true }),
+      mkCell(r.bloom, { bg, size: 16 }),
+      mkCell(r.fiveE, { bg, size: 16 }),
+      mkCell(r.skill21, { bg, size: 14, align: AlignmentType.LEFT }),
+      mkCell(yourAns, { bg, bold: true }),
+      mkCell(correctAns, { bg, color: "1F7A3A", bold: true }),
+      mkCell(result, { bg, color: resultColor, bold: true }),
+      mkCell(shortStem, { bg, size: 16, align: AlignmentType.LEFT })
+    ]});
+  });
+
+  return new Table({ width: { size: 100, type: WidthType.PERCENTAGE }, rows: [headerRow, ...rows] });
+}
+
+/* ----- Helper: KSA table ----- */
+function buildKsaTable(D) {
+  return buildFrameworkTable(D, "KSA", "K-S-A Domain", [
+    { key: "K", label: "Knowledge" },
+    { key: "S", label: "Skills" },
+    { key: "A", label: "Attitude" }
+  ]);
+}
+function buildBloomTable(D) {
+  return buildFrameworkTable(D, "Bloom", "Bloom's Level", [
+    { key: "Remember", label: "Remember" },
+    { key: "Understand", label: "Understand" },
+    { key: "Apply", label: "Apply" },
+    { key: "Analyze", label: "Analyze" },
+    { key: "Evaluate", label: "Evaluate" }
+  ]);
+}
+function build5ETable(D) {
+  return buildFrameworkTable(D, "5E", "5E + PBL Stage", [
+    { key: "Engage", label: "Engage" },
+    { key: "Explore", label: "Explore" },
+    { key: "Explain", label: "Explain" },
+    { key: "Elaborate", label: "Elaborate" },
+    { key: "Evaluate", label: "Evaluate" }
+  ]);
+}
+function build21CTable(D) {
+  return buildFrameworkTable(D, "Skill21", "21st-Century Skill", [
+    { key: "Communication", label: "Communication" },
+    { key: "Critical Thinking", label: "Critical Thinking" },
+    { key: "Collaboration", label: "Collaboration" },
+    { key: "Problem Solving", label: "Problem Solving" }
+  ]);
+}
+
+function buildFrameworkTable(D, field, titleLabel, cats) {
+  const { Table, TableRow, TableCell, WidthType, BorderStyle, Paragraph, TextRun, AlignmentType, ShadingType } = D;
+  const border = { style: BorderStyle.SINGLE, size: 4, color: "D8D2C4" };
+  const cellBorders = { top: border, bottom: border, left: border, right: border };
+  const mkCell = (text, opts = {}) => new TableCell({
+    borders: cellBorders,
+    shading: opts.bg ? { type: ShadingType.CLEAR, fill: opts.bg, color: "auto" } : undefined,
+    margins: { top: 80, bottom: 80, left: 120, right: 120 },
+    width: { size: opts.w || 25, type: WidthType.PERCENTAGE },
+    children: [new Paragraph({
+      alignment: opts.align || AlignmentType.CENTER,
+      children: [new TextRun({ text: text, bold: opts.bold || false, size: opts.size || 20, color: opts.color || "1A1A1A", font: "Times New Roman" })]
+    })]
+  });
+
+  const headerRow = new TableRow({ tableHeader: true, children: [
+    mkCell(titleLabel, { bg: "1A3A5C", color: "FFFFFF", bold: true, w: 40, align: AlignmentType.LEFT }),
+    mkCell("Correct", { bg: "1A3A5C", color: "FFFFFF", bold: true, w: 15 }),
+    mkCell("Total", { bg: "1A3A5C", color: "FFFFFF", bold: true, w: 15 }),
+    mkCell("%", { bg: "1A3A5C", color: "FFFFFF", bold: true, w: 15 }),
+    mkCell("Verdict", { bg: "1A3A5C", color: "FFFFFF", bold: true, w: 15 })
+  ]});
+
+  const dataRows = cats.map((c, idx) => {
+    let rs;
+    if (field === "KSA") rs = STATE.results.filter(r => r.ksa === c.key);
+    else if (field === "Bloom") rs = STATE.results.filter(r => r.bloom === c.key);
+    else if (field === "5E") rs = STATE.results.filter(r => r.fiveE === c.key);
+    else if (field === "Skill21") rs = STATE.results.filter(r => r.skill21 === c.key);
+
+    if (rs.length === 0) {
+      return new TableRow({ children: [
+        mkCell(c.label, { bg: idx % 2 === 0 ? undefined : "F5F1E8", align: AlignmentType.LEFT }),
+        mkCell("0", { bg: idx % 2 === 0 ? undefined : "F5F1E8" }),
+        mkCell("0", { bg: idx % 2 === 0 ? undefined : "F5F1E8" }),
+        mkCell("—", { bg: idx % 2 === 0 ? undefined : "F5F1E8" }),
+        mkCell("n/a", { bg: idx % 2 === 0 ? undefined : "F5F1E8" })
+      ]});
+    }
+    const correct = rs.filter(r => r.correct).length;
+    const pct = Math.round((correct / rs.length) * 100);
+    const verdict = pct >= 70 ? "Strong" : pct >= 50 ? "Developing" : "Needs work";
+    const vColor = pct >= 70 ? "1F7A3A" : pct >= 50 ? "B5651D" : "B0301F";
+    const bg = idx % 2 === 0 ? undefined : "F5F1E8";
+    return new TableRow({ children: [
+      mkCell(c.label, { bg, align: AlignmentType.LEFT, bold: true }),
+      mkCell(`${correct}`, { bg, color: "1F7A3A", bold: true }),
+      mkCell(`${rs.length}`, { bg }),
+      mkCell(`${pct}%`, { bg, bold: true }),
+      mkCell(verdict, { bg, color: vColor, bold: true })
+    ]});
+  });
+
+  return new Table({ width: { size: 100, type: WidthType.PERCENTAGE }, rows: [headerRow, ...dataRows] });
+}
+
+/* ----- Helper: action plan ----- */
+function buildActionPlanTable(D) {
+  const { Table, TableRow, TableCell, WidthType, BorderStyle, Paragraph, TextRun, AlignmentType, ShadingType } = D;
+  const border = { style: BorderStyle.SINGLE, size: 4, color: "D8D2C4" };
+  const cellBorders = { top: border, bottom: border, left: border, right: border };
+  const mkCell = (text, opts = {}) => new TableCell({
+    borders: cellBorders,
+    shading: opts.bg ? { type: ShadingType.CLEAR, fill: opts.bg, color: "auto" } : undefined,
+    margins: { top: 100, bottom: 100, left: 120, right: 120 },
+    width: { size: opts.w || 25, type: WidthType.PERCENTAGE },
+    children: [new Paragraph({
+      alignment: opts.align || AlignmentType.LEFT,
+      children: [new TextRun({ text: text, bold: opts.bold || false, size: opts.size || 18, color: opts.color || "1A1A1A", font: "Times New Roman" })]
+    })]
+  });
+
+  // Sort sections by score ascending (lowest first = most urgent)
+  const sortedSections = SECTIONS.map(sec => {
+    const rs = STATE.results.filter(r => r.part === sec.part);
+    const correct = rs.filter(r => r.correct).length;
+    return { sec, correct, total: rs.length, pct: Math.round((correct/rs.length)*100) };
+  }).sort((a,b) => a.pct - b.pct);
+
+  const headerRow = new TableRow({ tableHeader: true, children: [
+    mkCell("Priority", { bg: "1A3A5C", color: "FFFFFF", bold: true, w: 8, align: AlignmentType.CENTER }),
+    mkCell("Area", { bg: "1A3A5C", color: "FFFFFF", bold: true, w: 22 }),
+    mkCell("Action", { bg: "1A3A5C", color: "FFFFFF", bold: true, w: 35 }),
+    mkCell("Resource", { bg: "1A3A5C", color: "FFFFFF", bold: true, w: 18 }),
+    mkCell("Success Criterion", { bg: "1A3A5C", color: "FFFFFF", bold: true, w: 17 })
+  ]});
+
+  const actionMap = {
+    1: { action: "Re-learn the 7 SI base units, derived units, and prefix conversions. Memorise the prefix table and the 'My Kind Sister Always Knows My Candy' mnemonic.", resource: "Lesson 4 slides + SI prefix table", criterion: "Score ≥ 90% on a 10-item SI prefix quiz" },
+    2: { action: "Practise the 4 significant-digit rules with worked examples. Re-do the density data analysis (Students A/B/C) until the precision-vs-accuracy distinction is automatic.", resource: "Lesson 5 slides + density worksheet", criterion: "Correctly count sig digits in 8/10 practice numbers" },
+    3: { action: "Match each science tool to its measured quantity and unit. Practise the mass-vs-weight distinction with the astronaut example.", resource: "Lesson 6 slides + tool-matching cards", criterion: "Score ≥ 90% on a 12-item tool-matching quiz" },
+    4: { action: "Identify IV, DV, CV in three new experiment scenarios. Review the Euglena → biodiesel cycle and the 5-step scientific method.", resource: "Lesson 7 slides + 3 new experiment scenarios", criterion: "Correctly identify IV/DV/CV in 3/3 new scenarios" },
+    5: { action: "Classify 10 observations as qualitative or quantitative. Review the I-35W bridge case and calculate demand-to-capacity ratios for new nodes.", resource: "Lesson 8 slides + observation sort activity", criterion: "9/10 correct classifications + correct D/C ratio calculation" }
+  };
+
+  const dataRows = sortedSections.map((s, idx) => {
+    const priority = idx + 1;
+    const priorityColor = priority === 1 ? "B0301F" : priority === 2 ? "B5651D" : priority === 3 ? "B08D3C" : "1F7A3A";
+    const a = actionMap[s.sec.lesson];
+    const bg = idx % 2 === 0 ? undefined : "F5F1E8";
+    return new TableRow({ children: [
+      mkCell(`${priority}`, { bg, bold: true, color: priorityColor, align: AlignmentType.CENTER, size: 22 }),
+      mkCell(`Part ${s.sec.part} — ${s.sec.title}\n(Score: ${s.correct}/${s.total} = ${s.pct}%)`, { bg, bold: true }),
+      mkCell(a.action, { bg }),
+      mkCell(a.resource, { bg, size: 16 }),
+      mkCell(a.criterion, { bg, size: 16, color: "1F7A3A" })
+    ]});
+  });
+
+  return new Table({ width: { size: 100, type: WidthType.PERCENTAGE }, rows: [headerRow, ...dataRows] });
+}
+
+/* ============================================================
+   INIT
+   ============================================================ */
+window.addEventListener("DOMContentLoaded", () => {
+  document.getElementById("studentName").focus();
+});
+</script>
+
+</body>
+</html>
